@@ -1,0 +1,10 @@
+serviceAccount: projects/apl-qc-core-app-f5a3e/serviceAccounts/1083240281303-compute@developer.gserviceaccount.com
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: [build, -t, 'asia-south1-docker.pkg.dev/apl-qc-core-app-f5a3e/qc-core-review/review-login:firestore-v1', .]
+images:
+  - asia-south1-docker.pkg.dev/apl-qc-core-app-f5a3e/qc-core-review/review-login:firestore-v1
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: 600s
+

@@ -14,6 +14,10 @@ Keep animations smooth and well sequenced. Update the progress document after ev
 Rocketier has additional scoped instructions in `assets/rocket-game-scripts/AGENTS.md`.
 My Carz startup/handoff instructions: `assets/my-carz-game-scripts/README.md`. Original source flow: `assets/my-carz-game-scripts/docs/Carz Game Flow.docx`; the tracking documents contain subsequent approved clarifications.
 
+## Wanted: preserve approved font sizes, layout and styling
+
+Before making any change to Wanted (`assets/wanted-scripts/`, `assets/wanted-assets/`, `tests/wanted.test.cjs`), keep changes strictly limited to the user's explicit request. Do NOT alter existing font sizes, auto-fit bounds (`fitTextInsideBox`), tray/nameplate dimensions, glassware sizes, conveyor belt positioning, or approved styling/animations without explicit user permission.
+
 ## Games gallery ordering
 
 In both Games and RC Games, add new games first. Current leading order: See Saw, Wave Rider, Match It Blast It, AB Express, Solvent Master, My Carz, Rocketier. Keep remaining older entries after these in their existing relative order.

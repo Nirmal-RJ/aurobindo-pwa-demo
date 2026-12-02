@@ -207,7 +207,7 @@ $('#p1-start-btn').addEventListener('click', () => {
 const DEMO_GIFS = [
   '../back-to-school-assets/page-2/demo-2.1.gif',
   '../back-to-school-assets/page-2/demo-2.2.gif',
-  '../back-to-school-assets/page-2/demo-2.3.gif'
+  '../back-to-school-assets/page-2/demo-2.3.gif?v=2'
 ];
 
 function openDemo() {

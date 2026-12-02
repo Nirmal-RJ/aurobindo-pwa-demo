@@ -7,6 +7,9 @@
       {"source": "/", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},
       {"source": "/review/**", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},
       {"source": "**/*.@(html|js|css|webmanifest)", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},
+      {"source": "/assets/mission-perfect-tray-*/**", "headers": [{"key": "Cache-Control", "value": "no-cache, no-store, must-revalidate"}]},
+      {"source": "/assets/wanted-*/**", "headers": [{"key": "Cache-Control", "value": "no-cache, no-store, must-revalidate"}]},
+      {"source": "/assets/7-steps-*/**", "headers": [{"key": "Cache-Control", "value": "no-cache, no-store, must-revalidate"}]},
       {"source": "/review-api/**", "headers": [{"key": "Cache-Control", "value": "private, no-store"}]}
     ],
     "rewrites": [

@@ -11,10 +11,13 @@ class FindTheMistakeGame {
     this.gameState = 'LANDING'; // LANDING, PLAYING_PRE_PAUSE, WAITING_USER_INPUT, ANSWER_REVEALED, PLAYING_POST_PAUSE, SHOWING_RESULT
     this.hasPausedForQuestion = false;
     this.selectedGridNumber = null;
+    this.selectedGridNumbers = [];
     this.tentativeSelection = null;
+    this.tentativeSelections = [];
     this.animFrameId = null;
     this.deferredPrompt = null;
     this.resumePlaybackTimer = null;
+    this.imageObserveTimer = null;
     this.isPseudoFullscreen = false;
     this.countdownInterval = null;
     this.countdownDuration = 7;
@@ -40,6 +43,7 @@ class FindTheMistakeGame {
     this.landingView = document.getElementById('landingView');
     this.gameViewport = document.getElementById('gameViewport');
     this.video = document.getElementById('gameVideo');
+    this.imageEl = document.getElementById('gameImage');
     this.gridOverlay = document.getElementById('gridOverlay');
     this.actionPromptBanner = document.getElementById('actionPromptBanner');
     this.selectionConfirmBanner = document.getElementById('selectionConfirmBanner');
@@ -95,18 +99,48 @@ class FindTheMistakeGame {
       this.levels = [
         {
           id: 1,
-          title: "Scenario 01: Contaminated Test Tube",
-          videoSrc: "videos/case-01.webm",
-          pauseSecond: 5.0,
-          rows: 3,
-          cols: 3,
-          correctGrid: 8,
-          hint: "Look closely at the test tubes for signs of contamination.",
-          explanation: "A contaminated test tube was spotted in the rack. It should be isolated and replaced with a clean tube before use."
+          title: "Scenario 01: Misaligned Pipette on Stand",
+          imageSrc: "images/case-02-pipette-stand.png",
+          observeSeconds: 2.0,
+          rows: 5,
+          cols: 5,
+          correctGrid: 18,
+          hint: "Look closely at how the pipettes are resting on the carousel stand.",
+          explanation: "A pipette is tilted out of place on the carousel stand with its tip touching the lab bench, risking contamination and tip damage. Always seat pipettes upright on the stand."
+        },
+        {
+          id: 2,
+          title: "Scenario 02: Contaminated Test Tubes in Rack",
+          imageSrc: "images/case-03-test-tube-rack.png",
+          observeSeconds: 2.0,
+          rows: 5,
+          cols: 6,
+          correctGrids: [21, 22],
+          hint: "Check all five test tubes closely — two of them contain unwanted residue.",
+          explanation: "Two test tubes in the rack are contaminated: one has residual liquid droplets and another contains white powder residue. Both must be isolated and cleaned before use."
         }
       ];
     }
     document.getElementById('startPlayBtn').disabled = false;
+  }
+
+  getCorrectGrids(level = this.currentLevel) {
+    if (!level) return [];
+    if (Array.isArray(level.correctGrids) && level.correctGrids.length > 0) {
+      return level.correctGrids.map((n) => Number(n));
+    }
+    return level.correctGrid !== undefined ? [Number(level.correctGrid)] : [];
+  }
+
+  isSelectionCorrect(chosenList, level = this.currentLevel) {
+    const expected = this.getCorrectGrids(level);
+    if (!Array.isArray(chosenList) || chosenList.length !== expected.length) return false;
+    const chosenSet = new Set(chosenList.map((n) => Number(n)));
+    return chosenSet.size === expected.length && expected.every((n) => chosenSet.has(n));
+  }
+
+  isImageScenario(level = this.currentLevel) {
+    return Boolean(level && level.imageSrc && !level.videoSrc);
   }
 
   get currentLevel() {
@@ -114,15 +148,9 @@ class FindTheMistakeGame {
       const scenarioOne = this.levels && this.levels.length > 0 ? this.levels[0] : null;
       if (scenarioOne) {
         return {
+          ...scenarioOne,
           id: 'demo',
-          title: "Tutorial: Practice Demo",
-          videoSrc: scenarioOne.videoSrc || this.demoLevel.videoSrc,
-          pauseSecond: scenarioOne.pauseSecond !== undefined ? scenarioOne.pauseSecond : this.demoLevel.pauseSecond,
-          rows: scenarioOne.rows || this.demoLevel.rows,
-          cols: scenarioOne.cols || this.demoLevel.cols,
-          correctGrid: scenarioOne.correctGrid !== undefined ? scenarioOne.correctGrid : this.demoLevel.correctGrid,
-          hint: scenarioOne.hint || this.demoLevel.hint,
-          explanation: scenarioOne.explanation || this.demoLevel.explanation
+          title: "Tutorial: Practice Demo"
         };
       }
       return this.demoLevel;
@@ -288,8 +316,15 @@ class FindTheMistakeGame {
     const icon = this.actionPromptBanner.querySelector('.prompt-icon');
     const text = this.actionPromptBanner.querySelector('.prompt-text');
     const timerPill = document.getElementById('promptTimerPill');
-    if (icon) icon.textContent = '';
-    if (text) text.textContent = '';
+    const requiredCount = this.getCorrectGrids().length;
+
+    if (requiredCount > 1 && !this.isTutorial) {
+      if (icon) icon.textContent = '🔎';
+      if (text) text.textContent = `Spot BOTH hazards! (${this.tentativeSelections.length}/${requiredCount})`;
+    } else {
+      if (icon) icon.textContent = '';
+      if (text) text.textContent = '';
+    }
 
     if (this.isTutorial) {
       if (timerPill) timerPill.style.display = 'none';
@@ -332,18 +367,21 @@ class FindTheMistakeGame {
     const ringProgress = document.getElementById('timerRingProgress');
     const circumference = 56.55; // 2 * PI * 9
 
+    const requiredCount = this.getCorrectGrids().length;
+    const durationSec = requiredCount > 1 ? 10.0 : 7.0;
+
     if (timerPill) {
       timerPill.style.display = this.isTutorial ? 'none' : 'inline-flex';
       timerPill.classList.remove('urgent', 'paused');
     }
-    if (timerVal) timerVal.textContent = '7s';
+    if (timerVal) timerVal.textContent = `${Math.ceil(durationSec)}s`;
     if (ringProgress) {
       ringProgress.style.strokeDasharray = `${circumference}`;
       ringProgress.style.strokeDashoffset = '0';
     }
 
-    this.countdownDuration = 7.0;
-    this.remainingTime = 7.0;
+    this.countdownDuration = durationSec;
+    this.remainingTime = durationSec;
     this.lastTickSecond = null;
     this.isTimerPaused = false;
 
@@ -518,9 +556,19 @@ class FindTheMistakeGame {
       clearTimeout(this.resumePlaybackTimer);
       this.resumePlaybackTimer = null;
     }
+    if (this.imageObserveTimer) {
+      clearTimeout(this.imageObserveTimer);
+      this.imageObserveTimer = null;
+    }
+    if (this.imageObserveTimer) {
+      clearTimeout(this.imageObserveTimer);
+      this.imageObserveTimer = null;
+    }
     this.hasPausedForQuestion = false;
     this.selectedGridNumber = null;
+    this.selectedGridNumbers = [];
     this.tentativeSelection = null;
+    this.tentativeSelections = [];
     this.gameState = 'PLAYING_PRE_PAUSE';
     this.applyDevModeState();
     this.updateScenarioBadge();
@@ -545,15 +593,34 @@ class FindTheMistakeGame {
     this.bottomExplanationBanner.classList.remove('active');
     this.hideGrid();
 
-    // Prepare video & interactive grid
+    // Prepare media (video or static image) & interactive grid
     this.buildInteractiveGrid();
-    this.video.src = this.getVideoUrl(level.videoSrc);
-    this.video.currentTime = 0;
-    this.video.volume = 1.0; // Video audio at 100% full priority
-    this.video.load();
+    const isImage = this.isImageScenario(level);
 
-    window.gameSettings.playClick();
-    window.gameSettings.duckBGM(true); // Duck BGM so video audio is clear and prominent
+    if (isImage) {
+      this.video.pause();
+      this.video.removeAttribute('src');
+      this.video.style.display = 'none';
+      if (this.imageEl) {
+        this.imageEl.src = this.getVideoUrl(level.imageSrc);
+        this.imageEl.alt = level.title || 'Hazard scenario';
+        this.imageEl.style.display = 'block';
+      }
+      window.gameSettings.playClick();
+      window.gameSettings.duckBGM(false);
+    } else {
+      if (this.imageEl) {
+        this.imageEl.style.display = 'none';
+      }
+      this.video.style.display = 'block';
+      this.video.src = this.getVideoUrl(level.videoSrc);
+      this.video.currentTime = 0;
+      this.video.volume = 1.0; // Video audio at 100% full priority
+      this.video.load();
+
+      window.gameSettings.playClick();
+      window.gameSettings.duckBGM(true); // Duck BGM so video audio is clear and prominent
+    }
 
     if (this.demoStartDelayTimer) {
       clearTimeout(this.demoStartDelayTimer);
@@ -563,6 +630,16 @@ class FindTheMistakeGame {
 
     const beginPlayback = () => {
       if (this.gameState !== 'PLAYING_PRE_PAUSE') return;
+      if (isImage) {
+        const observeMs = Math.max(0, (level.observeSeconds ?? 2.0) * 1000);
+        this.imageObserveTimer = setTimeout(() => {
+          this.imageObserveTimer = null;
+          if (this.gameState === 'PLAYING_PRE_PAUSE' && !this.hasPausedForQuestion) {
+            this.triggerPauseCheckpoint();
+          }
+        }, observeMs);
+        return;
+      }
       const playPromise = this.video.play();
       if (playPromise !== undefined) {
         playPromise.catch((err) => {
@@ -606,9 +683,12 @@ class FindTheMistakeGame {
 
   triggerPauseCheckpoint() {
     this.hasPausedForQuestion = true;
-    this.video.pause();
+    if (!this.isImageScenario()) {
+      this.video.pause();
+    }
     this.gameState = 'WAITING_USER_INPUT';
     this.tentativeSelection = null;
+    this.tentativeSelections = [];
 
     window.gameSettings.duckBGM(false); // Restore ambient BGM while user contemplates choice
     window.gameSettings.playPauseAlert();
@@ -617,28 +697,58 @@ class FindTheMistakeGame {
   }
 
   /* ==========================================================================
-     Cell Selection & Confirmation Flow
+     Cell Selection & Confirmation Flow (Supports 1 or Multiple Hazards)
      ========================================================================== */
   handleGridCellSelect(gridNumber, cellElement) {
     if (this.gameState !== 'WAITING_USER_INPUT') return;
 
-    // Lock out taps on any other cell while confirmation is pending
-    if (this.tentativeSelection) return;
+    const requiredCount = this.getCorrectGrids().length;
 
-    this.tentativeSelection = { gridNumber, cellElement };
+    // Lock out taps on any other cell while confirmation banner is active
+    if (this.tentativeSelections.length >= requiredCount) return;
+
+    // For multi-hazard scenarios, tapping an already-selected cell deselects it
+    const existingIdx = this.tentativeSelections.findIndex((s) => s.gridNumber === gridNumber);
+    if (existingIdx !== -1) {
+      if (requiredCount > 1) {
+        this.tentativeSelections.splice(existingIdx, 1);
+        cellElement.classList.remove('selected-user');
+        window.gameSettings.playClick();
+        const text = this.actionPromptBanner.querySelector('.prompt-text');
+        if (text) text.textContent = `Spot BOTH hazards! (${this.tentativeSelections.length}/${requiredCount})`;
+      }
+      return;
+    }
+
+    this.tentativeSelections.push({ gridNumber, cellElement });
+    this.tentativeSelection = this.tentativeSelections[this.tentativeSelections.length - 1];
     window.gameSettings.playClick();
 
-    // Mark selected area and lock grid interaction
-    this.gridOverlay.querySelectorAll('.grid-cell').forEach(c => {
-      c.classList.remove('selected-user', 'tutorial-target-tile');
-    });
+    if (requiredCount === 1) {
+      this.gridOverlay.querySelectorAll('.grid-cell').forEach(c => {
+        c.classList.remove('selected-user', 'tutorial-target-tile');
+      });
+    }
     cellElement.classList.add('selected-user');
+
+    if (requiredCount > 1) {
+      const text = this.actionPromptBanner.querySelector('.prompt-text');
+      if (text) text.textContent = `Spot BOTH hazards! (${this.tentativeSelections.length}/${requiredCount})`;
+    }
+
+    // Wait until all required hazard spots are selected before showing confirm banner
+    if (this.tentativeSelections.length < requiredCount) {
+      return;
+    }
+
     this.gridOverlay.classList.add('grid-locked');
 
     // Show answer confirmation banner
     const confirmText = this.selectionConfirmBanner.querySelector('.confirm-text');
     if (confirmText) {
-      confirmText.textContent = 'Lock in this area as your answer?';
+      confirmText.textContent = requiredCount > 1
+        ? 'Lock in both areas as your answer?'
+        : 'Lock in this area as your answer?';
     }
     this.selectionConfirmBanner.classList.add('active');
 
@@ -656,6 +766,13 @@ class FindTheMistakeGame {
     this.gridOverlay.classList.remove('grid-locked');
     this.gridOverlay.querySelectorAll('.grid-cell').forEach(c => c.classList.remove('selected-user'));
     this.tentativeSelection = null;
+    this.tentativeSelections = [];
+
+    const requiredCount = this.getCorrectGrids().length;
+    if (requiredCount > 1 && !this.isTutorial) {
+      const text = this.actionPromptBanner.querySelector('.prompt-text');
+      if (text) text.textContent = `Spot BOTH hazards! (0/${requiredCount})`;
+    }
 
     if (this.isTutorial) {
       this.setTutorialGuide('Step 1: Tap the potential hazard area');
@@ -670,13 +787,15 @@ class FindTheMistakeGame {
   }
 
   confirmAndLockAnswer() {
-    if (!this.tentativeSelection || this.gameState !== 'WAITING_USER_INPUT') return;
+    const requiredCount = this.getCorrectGrids().length;
+    if (this.tentativeSelections.length < requiredCount || this.gameState !== 'WAITING_USER_INPUT') return;
 
     this.stopCountdownTimer();
 
-    const chosenGrid = this.tentativeSelection.gridNumber;
-    const correctGrid = this.currentLevel.correctGrid;
-    this.selectedGridNumber = chosenGrid;
+    const chosenGrids = this.tentativeSelections.map((s) => s.gridNumber);
+    const correctGrids = this.getCorrectGrids();
+    this.selectedGridNumbers = chosenGrids;
+    this.selectedGridNumber = chosenGrids[0] ?? null;
     this.gameState = 'ANSWER_REVEALED';
 
     window.gameSettings.playClick();
@@ -689,7 +808,7 @@ class FindTheMistakeGame {
     }
 
     // In-place answer feedback on grid tiles
-    const isCorrect = chosenGrid === correctGrid;
+    const isCorrect = this.isSelectionCorrect(chosenGrids);
 
     // Display immediate outcome banner at top
     const timerPill = document.getElementById('promptTimerPill');
@@ -700,7 +819,7 @@ class FindTheMistakeGame {
       const icon = this.actionPromptBanner.querySelector('.prompt-icon');
       const text = this.actionPromptBanner.querySelector('.prompt-text');
       if (icon) icon.textContent = '✅';
-      if (text) text.textContent = 'Hazard Spotted!';
+      if (text) text.textContent = requiredCount > 1 ? 'Both Hazards Spotted!' : 'Hazard Spotted!';
       window.gameSettings.playSuccess();
     } else {
       this.actionPromptBanner.className = 'action-prompt-banner active failure-feedback';
@@ -711,15 +830,19 @@ class FindTheMistakeGame {
       window.gameSettings.playFailure();
     }
 
-    // Highlight user selection and correct grid
-    const userCell = this.gridOverlay.querySelector(`[data-grid-index="${chosenGrid}"]`);
-    const correctCell = this.gridOverlay.querySelector(`[data-grid-index="${correctGrid}"]`);
-
-    if (isCorrect) {
-      if (userCell) userCell.classList.add('cell-correct');
-    } else {
-      if (userCell) userCell.classList.add('cell-wrong');
-      if (correctCell) correctCell.classList.add('cell-correct');
+    // Highlight user selections and correct grids
+    const correctSet = new Set(correctGrids);
+    chosenGrids.forEach((gridNum) => {
+      const cell = this.gridOverlay.querySelector(`[data-grid-index="${gridNum}"]`);
+      if (!cell) return;
+      if (correctSet.has(gridNum)) cell.classList.add('cell-correct');
+      else cell.classList.add('cell-wrong');
+    });
+    if (!isCorrect) {
+      correctGrids.forEach((gridNum) => {
+        const cell = this.gridOverlay.querySelector(`[data-grid-index="${gridNum}"]`);
+        if (cell) cell.classList.add('cell-correct');
+      });
     }
 
     // Show bottom explanation banner
@@ -728,10 +851,14 @@ class FindTheMistakeGame {
     }
     this.bottomExplanationBanner.classList.add('active');
 
-    // Show answer feedback & highlights while paused for 2.2 seconds, then hide grid and resume video cleanly
+    // Show answer feedback & highlights while paused for 2.2 seconds, then resume video or show image result
     if (this.resumePlaybackTimer) clearTimeout(this.resumePlaybackTimer);
     this.resumePlaybackTimer = setTimeout(() => {
       if (this.gameState === 'ANSWER_REVEALED') {
+        if (this.isImageScenario()) {
+          this.handleVideoEnded();
+          return;
+        }
         this.hideGrid();
         this.bottomExplanationBanner.classList.remove('active');
         this.gameState = 'PLAYING_POST_PAUSE';
@@ -746,6 +873,10 @@ class FindTheMistakeGame {
     if (this.resumePlaybackTimer) {
       clearTimeout(this.resumePlaybackTimer);
       this.resumePlaybackTimer = null;
+    }
+    if (this.imageObserveTimer) {
+      clearTimeout(this.imageObserveTimer);
+      this.imageObserveTimer = null;
     }
 
     if (this.isTutorial) {
@@ -773,7 +904,7 @@ class FindTheMistakeGame {
      In-Video Lower-Third Result HUD
      ========================================================================== */
   showInVideoResultHUD() {
-    const isCorrect = this.selectedGridNumber === this.currentLevel.correctGrid;
+    const isCorrect = this.isSelectionCorrect(this.selectedGridNumbers);
     const resultCard = document.getElementById('resultCard');
     const resultCardBadge = document.getElementById('resultCardBadge');
     const resultDesc = document.getElementById('resultDesc');
@@ -828,6 +959,10 @@ class FindTheMistakeGame {
     if (this.resumePlaybackTimer) {
       clearTimeout(this.resumePlaybackTimer);
       this.resumePlaybackTimer = null;
+    }
+    if (this.imageObserveTimer) {
+      clearTimeout(this.imageObserveTimer);
+      this.imageObserveTimer = null;
     }
     if (this.demoStartDelayTimer) {
       clearTimeout(this.demoStartDelayTimer);
@@ -1229,7 +1364,7 @@ class FindTheMistakeGame {
      Service Worker Registration (Auto-Refresh on Updates)
      ========================================================================== */
   registerServiceWorker() {
-    if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(reg => reg?.update()).catch(() => {});
+    if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(reg => reg?.update()).catch(() => { });
   }
 
 }

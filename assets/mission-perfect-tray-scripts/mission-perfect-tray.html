@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#021436">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>Mission: Perfect Tray</title>
+  <link rel="icon" href="../../icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="mission-perfect-tray.css?v=25">
+</head>
+<body>
+  <div id="rotate-overlay" class="mpt-rotate-overlay" aria-hidden="true">
+    <div class="mpt-rotate-card">
+      <div class="mpt-rotate-icon" aria-hidden="true">📱</div>
+      <h2 class="mpt-rotate-title">Rotate Your Device</h2>
+      <p class="mpt-rotate-text">Mission: Perfect Tray is designed for portrait mode. Please rotate your device upright to continue.</p>
+    </div>
+  </div>
+
+  <main class="mpt-viewport">
+    <div id="mpt-stage" class="mpt-stage">
+      <div id="mpt-fx-layer" class="mpt-fx-layer" aria-hidden="true"></div>
+      <button id="mpt-mute-btn" class="mpt-mute-btn" type="button" aria-label="Toggle sound" title="Toggle sound">
+        <svg id="mpt-mute-icon" viewBox="0 0 24 24">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+
+      <!-- Page 1: Landing -->
+      <section id="screen-1" class="mpt-screen active" aria-label="Landing">
+        <button id="p1-exit-btn" class="mpt-top-close" type="button" aria-label="Exit to games">
+          <img src="../mission-perfect-tray-assets/exit-button.webp" alt="Exit">
+        </button>
+        <img class="mpt-bg" src="../mission-perfect-tray-assets/page-1/page-1-bg.webp" alt="Mission: Perfect Tray">
+        <div id="p1-loading" class="mpt-loading-wrap">
+          <div id="p1-loading-label" class="mpt-loading-label">Loading... 0%</div>
+          <div class="mpt-loading-track"><div id="p1-loading-fill" class="mpt-loading-fill"></div></div>
+        </div>
+        <button id="p1-next-btn" class="mpt-img-btn mpt-p1-next mpt-pulse-btn" type="button" hidden>
+          <img src="../mission-perfect-tray-assets/next-button.webp" alt="Next">
+        </button>
+      </section>
+
+      <!-- Page 2: Storytelling (2.1-2.5) & Demo (2.6-2.8) -->
+      <section id="screen-2" class="mpt-screen" aria-label="Story and Demo">
+        <button id="p2-exit-btn" class="mpt-top-close" type="button" aria-label="Exit to games">
+          <img src="../mission-perfect-tray-assets/exit-button.webp" alt="Exit">
+        </button>
+        <img id="p2-bg" class="mpt-bg" src="../mission-perfect-tray-assets/page-2/page-2-1-bg.webp" alt="Story step">
+        <div id="p2-step" class="mpt-p2-step">1 / 8</div>
+        <button id="p2-next-btn" class="mpt-img-btn mpt-p2-next mpt-pulse-btn" type="button">
+          <img src="../mission-perfect-tray-assets/next-button.webp" alt="Next">
+        </button>
+      </section>
+
+      <!-- Page 3: Home -->
+      <section id="screen-3" class="mpt-screen" aria-label="Home">
+        <button id="p3-exit-btn" class="mpt-top-close" type="button" aria-label="Exit to games">
+          <img src="../mission-perfect-tray-assets/exit-button.webp" alt="Exit">
+        </button>
+        <img class="mpt-bg" src="../mission-perfect-tray-assets/page-3/page-3-bg.webp" alt="Level map">
+
+        <div id="p3-star" class="mpt-p3-star">
+          <img src="../mission-perfect-tray-assets/page-3/star.webp" alt="Star">
+        </div>
+        <div id="p3-lvl-1" class="mpt-level-node mpt-p3-lvl-1"><img src="../mission-perfect-tray-assets/page-3/level-1.webp" alt="Level 1"></div>
+        <div id="p3-lvl-2" class="mpt-level-node mpt-p3-lvl-2"><img src="../mission-perfect-tray-assets/page-3/level-2.webp" alt="Level 2"></div>
+        <div id="p3-lvl-3" class="mpt-level-node mpt-p3-lvl-3"><img src="../mission-perfect-tray-assets/page-3/level-3.webp" alt="Level 3"></div>
+        <div id="p3-lvl-4" class="mpt-level-node mpt-p3-lvl-4"><img src="../mission-perfect-tray-assets/page-3/level-4.webp" alt="Level 4"></div>
+        <div id="p3-lvl-5" class="mpt-level-node mpt-p3-lvl-5"><img src="../mission-perfect-tray-assets/page-3/level-5.webp" alt="Level 5"></div>
+
+        <button id="p3-demo-btn" class="mpt-img-btn mpt-p3-demo" type="button">
+          <img src="../mission-perfect-tray-assets/page-3/demo-button.webp" alt="Demo">
+        </button>
+        <button id="p3-play-btn" class="mpt-img-btn mpt-p3-play mpt-pulse-btn" type="button">
+          <img src="../mission-perfect-tray-assets/page-3/play-button.webp" alt="Play">
+        </button>
+      </section>
+
+      <!-- Page 4: Main Game Page (with Pages 5, 6, 7 overlays) -->
+      <section id="screen-4" class="mpt-screen" aria-label="Main game">
+        <img class="mpt-bg" src="../mission-perfect-tray-assets/page-4/page-4-bg.webp" alt="Lab conveyor background">
+
+        <div class="mpt-p4-hud">
+          <button id="p4-exit-btn" class="mpt-p4-exit" type="button" aria-label="Back to Home">
+            <img src="../mission-perfect-tray-assets/exit-button.webp" alt="Exit">
+          </button>
+          <div class="mpt-p4-level-wrap">
+            <img src="../mission-perfect-tray-assets/page-4/level-panel.webp" alt="">
+            <div id="p4-level-text" class="mpt-p4-level-text">Level 1</div>
+          </div>
+          <div class="mpt-p4-count-wrap">
+            <img src="../mission-perfect-tray-assets/page-4/number-of-glass-panel.webp" alt="">
+            <div id="p4-count-text" class="mpt-p4-count-text">0/8</div>
+          </div>
+        </div>
+
+        <canvas id="p4-belt-canvas" class="mpt-belt-canvas" width="540" height="960" aria-hidden="true"></canvas>
+
+        <!-- 4 Sorting Trays (Left: Broken & Unlabelled, Right: Contaminated & Good To Use) -->
+        <div id="tube-broken" class="mpt-tube broken" data-condition="broken">
+          <img class="mpt-tube-back" src="../mission-perfect-tray-assets/page-4/broken-tray.webp?v=25" alt="Broken">
+          <div class="mpt-tube-slot"></div>
+        </div>
+
+        <div id="tube-contaminated" class="mpt-tube contaminated" data-condition="contaminated">
+          <img class="mpt-tube-back" src="../mission-perfect-tray-assets/page-4/contaminated-tray.webp?v=25" alt="Contaminated">
+          <div class="mpt-tube-slot"></div>
+        </div>
+
+        <div id="tube-unlabelled" class="mpt-tube unlabelled" data-condition="unlabelled">
+          <img class="mpt-tube-back" src="../mission-perfect-tray-assets/page-4/unlabelled-tray.webp?v=28" alt="Unlabelled">
+          <div class="mpt-tube-slot"></div>
+        </div>
+
+        <div id="tube-labelled" class="mpt-tube labelled" data-condition="labelled">
+          <img class="mpt-tube-back" src="../mission-perfect-tray-assets/page-4/good-to-use-tray.webp?v=28" alt="Good To Use">
+          <div class="mpt-tube-slot"></div>
+        </div>
+
+        <!-- Moving Conveyor Platform & Glassware -->
+        <div id="p4-platform" class="mpt-platform-wrap" hidden>
+          <img class="mpt-platform-img" src="../mission-perfect-tray-assets/page-4/glass-platform.webp" alt="">
+          <img id="p4-glass" class="mpt-glass-item" src="" alt="Glassware" draggable="false">
+        </div>
+
+        <!-- Page 5: Brief Correct Pop-up -->
+        <div id="popup-correct" class="mpt-correct-popup" hidden>
+          <img src="../mission-perfect-tray-assets/page-5/correct-pop-up.webp" alt="Correct! Good pick!">
+        </div>
+
+        <!-- Page 6: Mission Failed (Wrong Tube) -->
+        <div id="modal-wrong" class="mpt-modal-backdrop" hidden>
+          <div class="mpt-fail-panel">
+            <img src="../mission-perfect-tray-assets/page-6/mission-failed-panel.webp" alt="Mission Failed">
+            <div id="p6-fail-reason" class="mpt-fail-reason">Chipped glassware belong in broken.</div>
+          </div>
+          <div class="mpt-fail-inspect" aria-label="Glassware close-up">
+            <img id="p6-fail-glass" class="mpt-fail-glass" src="" alt="Glassware close-up">
+          </div>
+          <button id="p6-try-btn" class="mpt-img-btn mpt-try-again-btn mpt-pulse-btn" type="button">
+            <img src="../mission-perfect-tray-assets/try-again-button.webp" alt="Try Again">
+          </button>
+        </div>
+
+        <!-- Page 7: Mission Failed (Missed Glassware) -->
+        <div id="modal-missed" class="mpt-modal-backdrop" hidden>
+          <div class="mpt-fail-panel">
+            <img src="../mission-perfect-tray-assets/page-7/glassware-missed-pop-up.webp" alt="Mission Failed: Glassware missed the tubes.">
+          </div>
+          <button id="p7-try-btn" class="mpt-img-btn mpt-try-again-btn mpt-pulse-btn" type="button">
+            <img src="../mission-perfect-tray-assets/try-again-button.webp" alt="Try Again">
+          </button>
+        </div>
+      </section>
+
+      <!-- Page 8: Level Cleared -->
+      <section id="screen-8" class="mpt-screen" aria-label="Level Cleared">
+        <img class="mpt-bg" src="../mission-perfect-tray-assets/page-8/page--bg.webp" alt="Level Cleared">
+        <div class="mpt-p8-level-wrap">
+          <img src="../mission-perfect-tray-assets/page-8/level-panel.webp" alt="">
+          <div id="p8-level-text" class="mpt-p8-level-text">Level 1</div>
+        </div>
+        <button id="p8-continue-btn" class="mpt-img-btn mpt-p8-continue mpt-pulse-btn" type="button">
+          <img src="../mission-perfect-tray-assets/page-8/continue-button.webp" alt="Continue">
+        </button>
+      </section>
+
+      <!-- Page 9: Star Earned (All 5 Levels Completed) -->
+      <section id="screen-9" class="mpt-screen" aria-label="Mission Completed">
+        <img class="mpt-bg" src="../mission-perfect-tray-assets/page-9/page-9-bg.webp" alt="Mission Completed! Star Earned!">
+        <div class="mpt-p9-rays" aria-hidden="true"></div>
+        <div class="mpt-p9-star">
+          <img src="../mission-perfect-tray-assets/page-9/star.webp" alt="Star">
+        </div>
+        <div class="mpt-p9-banner">
+          <img src="../mission-perfect-tray-assets/page-9/star-earned-panel.webp" alt="Star Earned!">
+        </div>
+        <button id="p9-play-btn" class="mpt-img-btn mpt-p9-play mpt-pulse-btn" type="button">
+          <img src="../mission-perfect-tray-assets/page-9/play-again-button.webp" alt="Play Again">
+        </button>
+        <button id="p9-home-btn" class="mpt-img-btn mpt-p9-home" type="button">
+          <img src="../mission-perfect-tray-assets/page-9/home-button.webp" alt="Home">
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="mission-perfect-tray.js?v=29"></script>
+</body>
+</html>

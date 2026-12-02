@@ -1,6 +1,6 @@
 import {publicGames,generalDiscussionId} from './public-games.js';
 import {reactionEmojis} from './reactions.js';
-import {accounts, rooms, seedState} from './mock-data.js';
+import {accounts as demoAccounts, rooms, seedState} from './mock-data.js';
 import {development} from './config.js';
 /** @typedef {import('./contracts').ReviewAPI} ReviewAPI */
 const KEY='qc-review-demo-v1', DB='qc-review-demo-attachments';
@@ -10,8 +10,24 @@ const id=()=>crypto.randomUUID?.()||`local-${Date.now()}-${Math.random().toStrin
 function openDB(){return new Promise((resolve,reject)=>{const request=indexedDB.open(DB,1);request.onupgradeneeded=()=>request.result.createObjectStore('files');request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(Error('Screenshot storage is unavailable in this browser.'));});}
 async function blobStore(mode, key, value){const db=await openDB();try{return await new Promise((resolve,reject)=>{const tx=db.transaction('files',mode),store=tx.objectStore('files');let result;const request=mode==='readonly'?store.get(key):key===null?store.clear():store.put(value,key);request.onsuccess=()=>{result=request.result;};tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(Error('Could not save screenshots. Browser storage may be full.'));});}finally{db.close();}}
 /** @returns {ReviewAPI} */
-export function createMockAPI({viewerRole}={}){
+export function createMockAPI({viewerRole,viewerAccount}={}){
  let state;try{state=JSON.parse(localStorage.getItem(KEY));}catch{}if(state?.schema!==1)state=seedState();
+ // Preserve identity metadata for local messages without storing session credentials.
+ const participants=Array.isArray(state.participants)?state.participants.filter(a=>a&&typeof a.id==='string'&&typeof a.name==='string'&&['ghost','director'].includes(a.role)):[];
+ if(viewerAccount){
+  if(!viewerAccount.id||!viewerAccount.name||!['ghost','director'].includes(viewerAccount.role))throw Error('This account cannot open the review preview.');
+  viewerRole=viewerAccount.role;
+  const identity={id:viewerAccount.id,employeeId:viewerAccount.employeeId,name:viewerAccount.name,role:viewerAccount.role,photo:viewerAccount.photo||''};
+  if(!identity.photo){
+   const initial=Array.from(identity.name.trim())[0]||'?';
+   identity.photo='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="24" fill="#e1f2ed"/><text x="40" y="53" text-anchor="middle" font-family="Arial,sans-serif" font-size="40" fill="#216e63">&#${initial.codePointAt(0)};</text></svg>`);
+  }
+  const old=participants.findIndex(a=>a.id===identity.id);
+  if(old<0)participants.push(identity);else participants[old]=identity;
+  state.accountId=identity.id;
+ }
+ state.participants=participants;
+ const accounts=[...demoAccounts,...participants.filter(a=>!demoAccounts.some(d=>d.id===a.id))];
  // One-time removal of known shipped sample messages; user-created UUID messages survive.
  if(!state.emptyStartV1){
   state.messages=state.messages.filter(m=>!(/^(global-(?:[0-9]|[12][0-9]|3[0-7])|rc-[0-6])$/.test(m.id)));
@@ -35,7 +51,7 @@ export function createMockAPI({viewerRole}={}){
  async function deliver(m,fail){await pause(650);m.delivery=fail?'failed':'sent';try{commit({kind:'delivery',roomId:m.roomId,buildId:m.buildId,messageId:m.id});}catch{m.delivery='failed';emit({kind:'delivery',roomId:m.roomId,buildId:m.buildId,messageId:m.id});}}
  const api={
   accounts:()=>clone(accounts),currentAccount:()=>clone(me()),
-  switchAccount(accountId){if(!accounts.some(a=>a.id===accountId&&(!viewerRole||a.role===viewerRole)))throw Error('This demo participant is not available for your review role.');state.accountId=accountId;save();},
+  switchAccount(accountId){if(viewerAccount&&accountId!==viewerAccount.id)throw Error('Use your signed-in review account.');if(!accounts.some(a=>a.id===accountId&&(!viewerRole||a.role===viewerRole)))throw Error('This demo participant is not available for your review role.');state.accountId=accountId;save();},
   rooms:()=>clone(rooms.filter(r=>r.id!=='rc'||me().role==='ghost')),builds:()=>publicGames.flatMap(game=>clone(state.builds.filter(b=>b.gameId===game.id).map(b=>({...b,gameName:game.name})))),
   async listMessages(room,buildId,before,limit){return page(room,buildId,before,limit);},
   async getMessage(messageId){return clone(message(messageId));},

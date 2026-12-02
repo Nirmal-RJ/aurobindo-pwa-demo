@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#07223a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="../../manifest.webmanifest?v=2">
+  <title>7 Steps — TPSSRRR | Build The 7 Stone Bridge</title>
+  <link rel="stylesheet" href="7-steps.css?v=63">
+</head>
+<body>
+  <main class="app-viewport" id="app-viewport">
+    <div class="stage" id="game-stage" role="application" aria-label="7 Steps TPSSRRR Game">
+
+      <!-- GLOBAL CLOSE BUTTON (visible on every page -> returns to Games / RC Games) -->
+      <button type="button" class="wood-btn wood-btn-icon-only global-close-btn" id="btn-global-close" aria-label="Close and return to Games" title="Close">
+        <svg class="close-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7a1 1 0 1 0-1.41 1.42L10.59 12 5.7 16.89a1 1 0 1 0 1.41 1.41L12 13.41l4.89 4.89a1 1 0 0 0 1.41-1.41L13.41 12l4.89-4.89a1 1 0 0 0 0-1.4Z"/></svg>
+      </button>
+
+      <!-- PRELOADER SCREEN -->
+      <section class="screen screen-loader is-active" id="screen-loader" aria-live="polite">
+        <div class="loader-card">
+          <div class="loader-emblem" aria-hidden="true">7</div>
+          <h1 class="loader-title">7 STEPS &middot; TPSSRRR</h1>
+          <p class="loader-sub">Preparing the 7 Stone Bridge&hellip;</p>
+          <div class="loader-bar-track">
+            <div class="loader-bar-fill" id="loader-bar-fill"></div>
+          </div>
+          <span class="loader-pct" id="loader-pct">0%</span>
+        </div>
+      </section>
+
+      <!-- PAGE 1: TITLE SCREEN -->
+      <section class="screen screen-title" id="screen-title" aria-label="7 Steps Title Screen">
+        <img class="screen-bg-img" src="../7-steps-assets/page-1/page-1-bg.webp" alt="7 Steps TPSSRRR">
+        <button type="button" class="nav-pill-btn title-fs-btn" id="btn-fullscreen-title" aria-label="Toggle Fullscreen" aria-pressed="false" title="Fullscreen">
+          <svg class="fs-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+        </button>
+        <button type="button" class="next-img-btn" id="btn-title-next" aria-label="Continue to Demo">
+          <img src="../7-steps-assets/page-1/next-button.webp" alt="Next">
+        </button>
+      </section>
+
+      <!-- PAGE 2: 6-SLIDE DEMO CAROUSEL -->
+      <section class="screen screen-demo" id="screen-demo" aria-label="How to Play Demo">
+        <img class="screen-bg-img demo-slide-img" id="demo-slide-img" src="../7-steps-assets/page-2/page-2-1.gif?v=4" alt="How to Play Demo Slide 1">
+
+        <div class="demo-top-right">
+          <button type="button" class="nav-pill-btn demo-fs-btn" id="btn-fullscreen-demo" aria-label="Toggle Fullscreen" aria-pressed="false" title="Fullscreen">
+            <svg class="fs-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+          </button>
+        </div>
+
+        <div class="demo-footer-bar">
+          <button type="button" class="nav-pill-btn demo-back-btn" id="btn-demo-back" aria-label="Previous or Back">
+            <span aria-hidden="true">&#8592;</span> Back
+          </button>
+          <div class="demo-dots" id="demo-dots" role="tablist" aria-label="Demo slides"></div>
+          <button type="button" class="demo-next-btn" id="btn-demo-continue" aria-label="Next Demo Slide">
+            <img src="../7-steps-assets/page-1/next-button.webp" alt="Next">
+          </button>
+        </div>
+      </section>
+
+      <!-- PAGE 3: LEVEL & STREAK HUB (R R R) -->
+      <section class="screen screen-level-hub" id="screen-level-hub" aria-label="Level and Streak Progress">
+        <img class="screen-bg-img" src="../7-steps-assets/page-3/page-3-bg.webp" alt="" aria-hidden="true">
+        <button type="button" class="nav-pill-btn title-fs-btn" id="btn-fullscreen-hub" aria-label="Toggle Fullscreen" aria-pressed="false" title="Fullscreen">
+          <svg class="fs-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+        </button>
+
+        <div class="hub-level-sign">
+          <img id="hub-level-img" src="../7-steps-assets/page-3/level-1-panel.webp" alt="Level 1">
+        </div>
+
+        <div class="hub-streak-row" id="hub-streak-row" aria-label="Consecutive win streak">
+          <div class="streak-slot" id="streak-r-0">
+            <img src="../7-steps-assets/page-3/streak-r.webp" alt="Streak 1">
+          </div>
+          <div class="streak-slot" id="streak-r-1">
+            <img src="../7-steps-assets/page-3/streak-r.webp" alt="Streak 2">
+          </div>
+          <div class="streak-slot" id="streak-r-2">
+            <img src="../7-steps-assets/page-3/streak-r.webp" alt="Streak 3">
+          </div>
+        </div>
+
+        <div class="hub-text-panel">
+          <img class="hub-text-panel-img" id="hub-text-panel-img" src="../7-steps-assets/page-3/text-panel-level-1.webp" alt="To move to Level 2, finish this game under 60 seconds thrice consecutively">
+          <div class="hub-text-copy" id="hub-text-copy" hidden></div>
+        </div>
+
+        <div class="hub-actions">
+          <button type="button" class="hub-img-btn hub-demo-btn" id="btn-hub-demo" aria-label="View Demo">
+            <img src="../7-steps-assets/page-3/demo-button.webp" alt="Demo">
+          </button>
+          <button type="button" class="hub-img-btn hub-play-btn" id="btn-hub-play" aria-label="Play Level">
+            <img src="../7-steps-assets/page-3/play-button.webp" alt="Play">
+          </button>
+        </div>
+      </section>
+
+      <!-- PAGE 4: MAIN GAMEPLAY SCREEN -->
+      <section class="screen screen-game" id="screen-game" aria-label="Build The 7 Stone Bridge">
+        <canvas class="river-canvas" id="river-canvas" width="1280" height="720" aria-hidden="true"></canvas>
+        <img class="screen-bg-img game-bg-img" src="../7-steps-assets/main-game-page/main-game-pg-bg.webp?v=2" alt="" aria-hidden="true">
+
+        <!-- TOP HUD -->
+        <header class="game-hud">
+          <div class="hud-left">
+            <button type="button" class="wood-btn wood-btn-icon-only" id="btn-fullscreen" aria-label="Toggle Fullscreen" aria-pressed="false" title="Fullscreen">
+              <svg class="fs-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+            </button>
+          </div>
+
+          <div class="hud-center">
+            <img class="header-sign-img" src="../7-steps-assets/main-game-page/top-header-content-penel.webp" alt="Build The 7 Stone Bridge">
+          </div>
+
+          <div class="hud-right">
+            <div class="timer-panel-wrap" id="timer-panel-wrap">
+              <img class="timer-panel-img" src="../7-steps-assets/main-game-page/timer-panel.webp" alt="" aria-hidden="true">
+              <span class="timer-readout" id="timer-readout" aria-live="off">01:00</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- LEFT & RIGHT BANK STONE HEAPS (20 stones each) -->
+        <div class="stone-bank stone-bank-left" id="stone-bank-left" aria-label="Left bank stones"></div>
+        <div class="stone-bank stone-bank-right" id="stone-bank-right" aria-label="Right bank stones"></div>
+
+        <!-- HERO CHARACTERS -->
+        <div class="heroes-layer" id="heroes-layer">
+          <div class="hero-actor hero-left" id="hero-left" data-hero-slot="left" aria-label="Left Hero">
+            <div class="hero-sprite-wrap">
+              <img class="hero-sprite" id="hero-left-img" src="../7-steps-assets/characters/rahim-idle.gif?v=5" alt="Left Hero" draggable="false">
+            </div>
+            <div class="hero-shadow"></div>
+          </div>
+          <div class="hero-actor hero-right" id="hero-right" data-hero-slot="right" aria-label="Right Hero">
+            <div class="hero-sprite-wrap">
+              <img class="hero-sprite" id="hero-right-img" src="../7-steps-assets/characters/ram-idle.gif?v=5" alt="Right Hero" draggable="false">
+            </div>
+            <div class="hero-shadow"></div>
+          </div>
+          <div class="water-splash" id="water-splash" aria-hidden="true"></div>
+          <div class="water-bubbles" id="water-bubbles" aria-hidden="true"></div>
+          <div class="reunite-burst" id="reunite-burst" aria-hidden="true"></div>
+        </div>
+
+        <!-- DRAMATIC SCREEN DIM OVERLAY ON DROWNING -->
+        <div class="screen-dim-overlay" id="screen-dim-overlay" aria-hidden="true"></div>
+
+        <!-- CENTER 7-STONE BRIDGE -->
+        <div class="bridge-zone" id="bridge-zone" aria-label="7 Stone Bridge Slots">
+          <div class="bridge-slots" id="bridge-slots"></div>
+        </div>
+
+        <!-- TAP HINT PILL -->
+        <div class="selection-hint" id="selection-hint" hidden>
+          Tap the glowing slot (or tap again) to place <strong id="selection-hint-label"></strong>
+        </div>
+
+        <!-- DRAG GHOST LAYER -->
+        <div class="drag-layer" id="drag-layer" aria-hidden="true"></div>
+      </section>
+
+      <!-- PAGE 5: WRONG ANSWER SCREEN -->
+      <section class="screen screen-outcome screen-wrong" id="screen-wrong" aria-label="Wrong Answer">
+        <img class="screen-bg-img outcome-bg-img" id="wrong-bg-img" src="../7-steps-assets/page-5/page-5-bg.webp" alt="Wrong Answer">
+        <span class="outcome-stat-time" id="wrong-time-taken">00:00</span>
+        <span class="outcome-stat-score" id="wrong-right-answers">0 / 7</span>
+        <button type="button" class="outcome-try-btn" id="btn-wrong-try-again" aria-label="Try Again">
+          <img src="../7-steps-assets/try-again-button.webp" alt="Try Again">
+        </button>
+      </section>
+
+      <!-- PAGE 6: TIME'S UP SCREEN -->
+      <section class="screen screen-outcome screen-timeout" id="screen-timeout" aria-label="Time's Up">
+        <img class="screen-bg-img outcome-bg-img" id="timeout-bg-img" src="../7-steps-assets/page-6/page-6-bg.webp" alt="Time's Up">
+        <span class="outcome-stat-time" id="timeout-time-taken">01:00</span>
+        <span class="outcome-stat-score" id="timeout-right-answers">0 / 7</span>
+        <button type="button" class="outcome-try-btn" id="btn-timeout-try-again" aria-label="Try Again">
+          <img src="../7-steps-assets/try-again-button.webp" alt="Try Again">
+        </button>
+      </section>
+
+      <!-- PAGE 9: LEVEL 2 STREAK FAILED (EXCEEDED LEVEL 1 AVERAGE) -->
+      <section class="screen screen-outcome screen-target-missed" id="screen-target-missed" aria-label="Streak Failed">
+        <img class="screen-bg-img outcome-bg-img" src="../7-steps-assets/page-9/level-2-streak-failed-bg.webp?v=2" alt="Streak Failed — Too slow! You went over your Level 1 average.">
+        <button type="button" class="outcome-try-btn" id="btn-target-missed-try-again" aria-label="Try Again">
+          <img src="../7-steps-assets/try-again-button.webp" alt="Try Again">
+        </button>
+      </section>
+
+      <!-- PAGE 7: LEVEL CLEARED SCREEN (LEVEL 1 -> LEVEL 2) -->
+      <section class="screen screen-level-cleared" id="screen-level-cleared" aria-label="Level 1 Cleared">
+        <img class="screen-bg-img" src="../7-steps-assets/page-7/page-7-bg.webp" alt="Level Cleared">
+        <div class="cleared-panel-wrap">
+          <img src="../7-steps-assets/page-7/level-cleared-panel.webp" alt="Level Cleared! Great job!">
+        </div>
+        <div class="cleared-avg-pill" id="cleared-avg-pill">
+          <span class="cleared-avg-kicker">LEVEL 2 TARGET</span>
+          <strong class="cleared-avg-value" id="cleared-avg-seconds">30s</strong>
+          <span class="cleared-avg-sub">Average of your 3 runs!</span>
+        </div>
+        <button type="button" class="cleared-next-btn" id="btn-next-level" aria-label="Next Level">
+          <img src="../7-steps-assets/page-7/next-level-button.webp" alt="Next Level">
+        </button>
+      </section>
+
+      <!-- PAGE 8: MISSION COMPLETE SCREEN (UP TO 1 STAR PER DAY + CONFETTI) -->
+      <section class="screen screen-mission-complete" id="screen-mission-complete" aria-label="Mission Complete">
+        <img class="screen-bg-img" src="../7-steps-assets/page-8/page-8-bg.webp" alt="Mission Complete">
+        <canvas class="confetti-canvas" id="confetti-canvas" width="1280" height="720" aria-hidden="true"></canvas>
+        <div class="mission-panel-wrap">
+          <img src="../7-steps-assets/page-8/mission-complete-panel.webp" alt="Mission Completed! You've cleared both levels!">
+        </div>
+        <div class="mission-star-wrap" id="mission-star-wrap" aria-label="1 Star Earned">
+          <img class="mission-star-img" src="../7-steps-assets/page-8/star.webp" alt="Golden Star">
+          <span class="mission-star-caption">+1 STAR EARNED</span>
+        </div>
+        <div class="mission-actions">
+          <button type="button" class="mission-img-btn" id="btn-mission-home" aria-label="Home">
+            <img src="../7-steps-assets/page-8/home-button.webp" alt="Home">
+          </button>
+          <button type="button" class="mission-img-btn" id="btn-mission-play-again" aria-label="Play Again">
+            <img src="../7-steps-assets/page-8/play-gain-button.webp" alt="Play Again">
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- PORTRAIT ROTATE OVERLAY FOR MOBILE PHONES -->
+    <div class="rotate-overlay" id="rotate-overlay" role="dialog" aria-modal="true" aria-label="Rotate Device">
+      <div class="rotate-card">
+        <div class="rotate-phone-icon" aria-hidden="true">&#128241;</div>
+        <h2>Rotate to Landscape</h2>
+        <p><strong>7 Steps — TPSSRRR</strong> is designed for landscape view so you can clearly read all the stones and build the 7-stone bridge.</p>
+      </div>
+    </div>
+
+    <!-- TOAST FEEDBACK (e.g. iPhone Safari fullscreen guidance) -->
+    <div class="fs-toast" id="fs-toast" role="status" aria-live="polite" hidden></div>
+  </main>
+
+  <script src="7-steps-core.js?v=60"></script>
+  <script src="7-steps-audio.js?v=60"></script>
+  <script src="7-steps.js?v=60"></script>
+</body>
+</html>

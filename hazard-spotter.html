@@ -25,7 +25,7 @@
   
   
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="hazard-spotter.css?v=6" />
+  <link rel="stylesheet" href="hazard-spotter.css?v=7" />
 </head>
 
 <body>
@@ -196,6 +196,9 @@
         <video id="gameVideo" class="game-video" playsinline webkit-playsinline disablePictureInPicture
           controlsList="nodownload nofullscreen noremoteplayback" preload="auto">
         </video>
+
+        <!-- Image-only scenario element (shown for static-image scenarios) -->
+        <img id="gameImage" class="game-image" alt="Hazard scenario" style="display: none;" draggable="false" />
 
         <!-- Dynamic Action Prompt Banner (Visible only on pause checkpoint) -->
         <div class="action-prompt-banner" id="actionPromptBanner">
@@ -389,7 +392,7 @@
   <!-- Scripts -->
   <script>window.GAME_VERSION = 1;</script>
   <script src="hazard-spotter-settings.js?v=2"></script>
-  <script src="hazard-spotter.js?v=10"></script>
+  <script src="hazard-spotter.js?v=12"></script>
 </body>
 
 </html>

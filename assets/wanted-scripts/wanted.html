@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1a0c05">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>Wanted: Classic Cowboy Chemist</title>
+  <link rel="icon" href="../../icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="wanted.css?v=38">
+</head>
+<body>
+  <div id="rotate-overlay" class="wanted-rotate-overlay" aria-hidden="true">
+    <div class="wanted-rotate-card">
+      <div class="wanted-rotate-icon" aria-hidden="true">📱</div>
+      <h2 class="wanted-rotate-title">Rotate Your Device</h2>
+      <p class="wanted-rotate-text">Wanted: Glassware Sorting is designed for portrait mode. Please rotate your device upright to continue.</p>
+    </div>
+  </div>
+
+  <main class="wanted-viewport">
+    <div id="wanted-stage" class="wanted-stage">
+      <div id="wanted-fx-layer" class="wanted-fx-layer" aria-hidden="true"></div>
+
+      <button id="wanted-exit-btn" class="wanted-icon-btn wanted-exit-btn" type="button" aria-label="Exit to games" title="Exit to games">✕</button>
+      <button id="wanted-mute-btn" class="wanted-icon-btn wanted-mute-btn" type="button" aria-label="Toggle sound" title="Toggle sound">
+        <svg id="wanted-mute-icon" viewBox="0 0 24 24">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+
+      <!-- Page 1: Landing -->
+      <section id="screen-1" class="wanted-screen active" aria-label="Wanted Landing">
+        <img class="wanted-bg" src="../wanted-assets/page-1/page-1-bg.webp?v=7" alt="Wanted: Classic Cowboy Chemist">
+        <div id="p1-loading" class="wanted-loading-wrap">
+          <div id="p1-loading-label" class="wanted-loading-label">Loading... 0%</div>
+          <div class="wanted-loading-track"><div id="p1-loading-fill" class="wanted-loading-fill"></div></div>
+        </div>
+        <button id="p1-next-btn" class="wanted-p1-next" type="button" hidden>
+          <img src="../wanted-assets/next-button.webp" alt="Next">
+        </button>
+      </section>
+
+      <!-- Page 2: 2-Screen Animated Demo (2.1 & 2.2 GIFs) -->
+      <section id="screen-demo" class="wanted-screen" aria-label="How to Play Demo">
+        <img id="demo-slide-img" class="wanted-bg" src="../wanted-assets/page-2/demo-2-2.gif" alt="How to Play Demo Slide 1">
+        <div class="wanted-demo-footer">
+          <div class="wanted-demo-dots" id="wanted-demo-dots" role="tablist" aria-label="Demo slides">
+            <button type="button" class="wanted-demo-dot is-active" data-slide="0" aria-label="Slide 1"></button>
+            <button type="button" class="wanted-demo-dot" data-slide="1" aria-label="Slide 2"></button>
+          </div>
+          <button id="demo-continue-btn" class="wanted-img-btn wanted-demo-next-btn" type="button" aria-label="Next Demo Slide">
+            <img src="../wanted-assets/next-button.webp" alt="Next">
+          </button>
+        </div>
+      </section>
+
+      <!-- Page 3: Level Select Hub (Basic / Advanced / Pro) -->
+      <section id="screen-hub" class="wanted-screen" aria-label="Level Selection">
+        <img class="wanted-bg" src="../wanted-assets/page-3/page-3-bg.webp" alt="Level Selection">
+
+        <div class="wanted-hub-cards" id="wanted-hub-cards">
+          <button type="button" class="wanted-level-card is-selected" id="hub-card-basic" data-level="basic" aria-label="Basic Level">
+            <img class="wanted-level-panel-img" src="../wanted-assets/page-3/basic-panel.webp" alt="Basic: Clear 5 trays, 3 min, -5s">
+            <img class="wanted-level-completed" src="../wanted-assets/page-3/completed-badge.webp" alt="Completed" hidden>
+          </button>
+
+          <button type="button" class="wanted-level-card is-locked" id="hub-card-advanced" data-level="advanced" aria-label="Advanced Level">
+            <img class="wanted-level-panel-img" src="../wanted-assets/page-3/advanced-panel.webp" alt="Advanced: Clear 6 trays, 3 min, -10s">
+            <img class="wanted-level-lock" src="../wanted-assets/page-3/lock.webp" alt="Locked">
+            <img class="wanted-level-completed" src="../wanted-assets/page-3/completed-badge.webp" alt="Completed" hidden>
+          </button>
+
+          <button type="button" class="wanted-level-card is-locked" id="hub-card-pro" data-level="pro" aria-label="Pro Level">
+            <img class="wanted-level-panel-img" src="../wanted-assets/page-3/pro-panel.webp" alt="Pro: Clear 6 trays, 3 min, 1 mistake ends run">
+            <img class="wanted-level-lock" src="../wanted-assets/page-3/lock.webp" alt="Locked">
+            <img class="wanted-level-completed" src="../wanted-assets/page-3/completed-badge.webp" alt="Completed" hidden>
+          </button>
+        </div>
+
+        <div class="wanted-hub-actions">
+          <button id="hub-play-btn" class="wanted-img-btn wanted-hub-play" type="button" aria-label="Play Selected Level">
+            <img src="../wanted-assets/page-3/play-button.webp" alt="Play">
+          </button>
+          <button id="hub-demo-btn" class="wanted-img-btn wanted-hub-demo" type="button" aria-label="View Demo">
+            <img src="../wanted-assets/page-3/demo-button.webp" alt="Demo">
+          </button>
+        </div>
+      </section>
+
+      <!-- Page 4: Main Saloon Sorting Game (approved layout preserved untouched) -->
+      <section id="screen-2" class="wanted-screen" aria-label="Wanted Gameplay">
+        <img class="wanted-bg" src="../wanted-assets/main-game-page/main-game-screen-bg.webp?v=5" alt="Saloon sorting workshop">
+        <div class="wanted-sun-clip" aria-hidden="true">
+          <img class="wanted-sun-rays" src="../wanted-assets/main-game-page/sun-rays.webp" alt="">
+        </div>
+        <img class="wanted-window-frame" src="../wanted-assets/main-game-page/window-frame.webp" alt="" aria-hidden="true">
+
+        <!-- Top Countdown Timer -->
+        <div id="wanted-timer-wrap" class="wanted-timer-wrap">
+          <img src="../wanted-assets/main-game-page/timer-panel.webp" alt="">
+          <div id="wanted-timer-text" class="wanted-timer-text">03:00</div>
+        </div>
+
+        <!-- Inline Feedback Banner (fallback for minor hints) -->
+        <div id="wanted-feedback" class="wanted-feedback-banner" aria-live="polite"></div>
+
+        <!-- Pages 5, 9, 13: Wooden Mistake / Pro Level Failed Popup Overlay -->
+        <div id="wanted-mistake-overlay" class="wanted-mistake-overlay" hidden>
+          <img id="pro-fail-sad-gif" class="wanted-pro-fail-cowboy" src="../wanted-assets/Sad.gif" alt="Sad Cowboy" hidden>
+          <div class="wanted-mistake-card">
+            <img id="wanted-mistake-img" class="wanted-mistake-img" src="../wanted-assets/page-5/wrong-match-pop-up-basic.webp" alt="Wrong Match">
+            <div id="wanted-mistake-copy" class="wanted-mistake-copy"></div>
+          </div>
+          <div id="wanted-pro-fail-actions" class="wanted-pro-fail-actions" hidden>
+            <button id="pro-fail-retry-btn" class="wanted-img-btn wanted-popup-btn" type="button" aria-label="Retry">
+              <img src="../wanted-assets/retry-button.webp" alt="Retry">
+            </button>
+            <button id="pro-fail-home-btn" class="wanted-img-btn wanted-popup-btn" type="button" aria-label="Home">
+              <img src="../wanted-assets/home-button.webp" alt="Home">
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal Conveyor Belt -->
+        <div id="wanted-belt-surface" class="wanted-belt-surface" aria-hidden="true"></div>
+        <img class="wanted-belt-frame" src="../wanted-assets/main-game-page/conveyer-belt-frame.webp" alt="" aria-hidden="true">
+        <div id="wanted-belt-items" class="wanted-belt-items"></div>
+
+        <!-- 3 Wooden Sorting Crates -->
+        <div id="wanted-bins-row" class="wanted-bins-row">
+          <div id="bin-0" class="wanted-bin" data-bin-index="0">
+            <img class="wanted-bin-img" src="../wanted-assets/main-game-page/sorting-bin.webp?v=6" alt="Sorting crate 1">
+            <div class="wanted-bin-slot"></div>
+            <div class="wanted-bin-plate"></div>
+            <div class="wanted-bin-counter">0/4</div>
+          </div>
+          <div id="bin-1" class="wanted-bin" data-bin-index="1">
+            <img class="wanted-bin-img" src="../wanted-assets/main-game-page/sorting-bin.webp?v=6" alt="Sorting crate 2">
+            <div class="wanted-bin-slot"></div>
+            <div class="wanted-bin-plate"></div>
+            <div class="wanted-bin-counter">0/4</div>
+          </div>
+          <div id="bin-2" class="wanted-bin" data-bin-index="2">
+            <img class="wanted-bin-img" src="../wanted-assets/main-game-page/sorting-bin.webp?v=6" alt="Sorting crate 3">
+            <div class="wanted-bin-slot"></div>
+            <div class="wanted-bin-plate"></div>
+            <div class="wanted-bin-counter">0/4</div>
+          </div>
+        </div>
+
+        <!-- Indoor ambient lighting overlay (window sunlight + hanging lantern + last-10s dying lamp & darkness spread) -->
+        <div id="wanted-indoor-light" class="wanted-indoor-light" aria-hidden="true">
+          <div class="wanted-shadow-mask"></div>
+          <div class="wanted-lamp-glow"></div>
+          <div class="wanted-darkness-veil"></div>
+        </div>
+      </section>
+
+      <!-- Pages 6, 10, 14: Time's Up Screen (Basic / Advanced / Pro) -->
+      <section id="screen-timeout" class="wanted-screen" aria-label="Time's Up">
+        <img id="timeout-bg-img" class="wanted-bg" src="../wanted-assets/page-6/page-6-bg.webp" alt="Time's Up">
+        <img class="wanted-timeout-cowboy" src="../wanted-assets/Sad.gif" alt="Sad Cowboy">
+        <div id="timeout-trays-text" class="wanted-timeout-trays">0 of 5 trays cleared</div>
+        <div class="wanted-timeout-actions">
+          <button id="timeout-home-btn" class="wanted-img-btn wanted-timeout-home" type="button" aria-label="Home">
+            <img src="../wanted-assets/home-button.webp" alt="Home">
+          </button>
+          <button id="timeout-retry-btn" class="wanted-img-btn wanted-timeout-retry" type="button" aria-label="Retry">
+            <img src="../wanted-assets/retry-button.webp" alt="Retry">
+          </button>
+        </div>
+      </section>
+
+      <!-- Pages 7, 11: Star Earned Screen (Basic / Advanced) -->
+      <section id="screen-star" class="wanted-screen" aria-label="Star Earned">
+        <img id="star-bg-img" class="wanted-bg" src="../wanted-assets/page-7/page-7-bg.webp" alt="Howdy star earned!">
+        <img class="wanted-success-cowboy" src="../wanted-assets/Happy.gif" alt="Happy Cowboy">
+        <div class="wanted-star-slots" id="wanted-star-slots" aria-label="Earned stars">
+          <img class="wanted-star-slot" id="star-slot-0" src="../wanted-assets/star.webp" alt="Star 1" hidden>
+          <img class="wanted-star-slot" id="star-slot-1" src="../wanted-assets/star.webp" alt="Star 2" hidden>
+          <img class="wanted-star-slot" id="star-slot-2" src="../wanted-assets/star.webp" alt="Star 3" hidden>
+        </div>
+        <div class="wanted-result-actions">
+          <button id="star-play-again-btn" class="wanted-img-btn wanted-result-primary" type="button" aria-label="Play Again">
+            <img src="../wanted-assets/play-again-button.webp" alt="Play Again">
+          </button>
+          <button id="star-home-btn" class="wanted-img-btn wanted-result-home" type="button" aria-label="Home">
+            <img src="../wanted-assets/home-button.webp" alt="Home">
+          </button>
+        </div>
+      </section>
+
+      <!-- Pages 8, 12: Next Tier Unlocked Screen (Advanced Unlocked / Pro Unlocked) -->
+      <section id="screen-unlocked" class="wanted-screen" aria-label="Level Unlocked">
+        <img id="unlocked-bg-img" class="wanted-bg" src="../wanted-assets/page-8/page-8-bg.webp" alt="Level Unlocked">
+        <img class="wanted-success-cowboy" src="../wanted-assets/Happy.gif" alt="Happy Cowboy">
+        <div class="wanted-result-actions">
+          <button id="unlocked-next-btn" class="wanted-img-btn wanted-result-primary" type="button" aria-label="Play Next Tier">
+            <img id="unlocked-next-img" src="../wanted-assets/page-8/play-advanced-button.webp" alt="Play Advanced">
+          </button>
+          <button id="unlocked-home-btn" class="wanted-img-btn wanted-result-home" type="button" aria-label="Home">
+            <img src="../wanted-assets/home-button.webp" alt="Home">
+          </button>
+        </div>
+      </section>
+
+      <!-- Page 15: Pro Perfect Round (1..9 / 10 Daily Stars) -->
+      <section id="screen-pro-win" class="wanted-screen" aria-label="Pro Perfect Round">
+        <img class="wanted-bg" src="../wanted-assets/page-15/page-15-bg.webp" alt="Pro Perfect Round">
+        <img class="wanted-success-cowboy" src="../wanted-assets/Happy.gif" alt="Happy Cowboy">
+        <img class="wanted-pro-win-star" src="../wanted-assets/star.webp" alt="Pro Star">
+        <div id="pro-win-count-pill" class="wanted-pro-count-pill">1/10</div>
+        <div class="wanted-pro-win-actions">
+          <button id="pro-win-play-again-btn" class="wanted-img-btn wanted-result-primary" type="button" aria-label="Play Again">
+            <img src="../wanted-assets/play-again-button.webp" alt="Play Again">
+          </button>
+        </div>
+      </section>
+
+      <!-- Page 16: Pro Daily Stars Cap (10/10 Stars Earned) -->
+      <section id="screen-pro-cap" class="wanted-screen" aria-label="Daily Stars Earned">
+        <img class="wanted-bg" src="../wanted-assets/page-16/page-16-bg.webp" alt="Daily stars earned">
+        <img class="wanted-success-cowboy" src="../wanted-assets/Happy.gif" alt="Happy Cowboy">
+        <img class="wanted-pro-cap-star" src="../wanted-assets/star.webp" alt="Golden Star">
+        <div class="wanted-result-actions wanted-pro-cap-actions">
+          <button id="pro-cap-practise-btn" class="wanted-img-btn wanted-result-primary" type="button" aria-label="Keep Practising">
+            <img src="../wanted-assets/page-16/keep-practising-button.webp" alt="Keep Practising">
+          </button>
+          <button id="pro-cap-home-btn" class="wanted-img-btn wanted-result-home" type="button" aria-label="Home">
+            <img src="../wanted-assets/home-button.webp" alt="Home">
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="wanted.js?v=30"></script>
+</body>
+</html>

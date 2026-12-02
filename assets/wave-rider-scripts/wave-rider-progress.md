@@ -227,3 +227,6 @@ Reworked loader to match the established heading/percentage/track pattern with W
 
 ## 10 November — Reduced-motion compatibility audit
 User explicitly requested full animations regardless of reduced-motion settings. Wave Rider has no prefers-reduced-motion media overrides or JavaScript preference checks, so its CSS/Web Animations/canvas sequences remain active. Ran Edge/WebKit outcome checks with reducedMotion=reduce: success salute/flag/rays/HUD delivery and failure anchoring passed. No runtime changes needed. This is browser-engine validation, not a guarantee across every physical iPhone/Android or power-saving mode. No deployment/push.
+
+## 10 November — v21 Hosting release
+User authorized deployment. Hosting-only release to apl-qc-core-app-f5a3e completed. 934 staged files verified; live HTML, runtime and CSS SHA256-match local v21. The themed loading panel is live. Backend/database unchanged. No additional Git push.

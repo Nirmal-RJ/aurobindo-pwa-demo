@@ -1,0 +1,1042 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #021436;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  touch-action: manipulation;
+}
+
+.mpt-viewport {
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 25%, #0c4ca3 0%, #05255e 65%, #021436 100%);
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+.mpt-stage {
+  --u: calc(min(100vw, 100dvh * 9 / 16) / 100);
+  position: relative;
+  width: min(100vw, calc(100dvh * 9 / 16));
+  height: min(100dvh, calc(100vw * 16 / 9));
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: #041d4e;
+  box-shadow: 0 18px 52px rgba(0, 0, 0, 0.58);
+}
+
+/* Keyframes */
+@keyframes mptPopIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes mptShake {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.84);
+  }
+
+  25% {
+    opacity: 1;
+    transform: translate(-53%, -50%) scale(1.02);
+  }
+
+  50% {
+    transform: translate(-47%, -50%);
+  }
+
+  75% {
+    transform: translate(-51.5%, -50%);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes mptPulseBtn {
+
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+
+  50% {
+    transform: translateX(-50%) scale(1.04);
+  }
+}
+
+@keyframes mptBeltFlow {
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: 0 calc(var(--u) * 16);
+  }
+}
+
+@keyframes mptDropIntoTube {
+  0% {
+    transform: translate(calc(-50% + var(--drop-ox, 0px)), -105%) scale(1.12) rotate(var(--drop-rot, 0deg));
+    opacity: 1;
+    filter: drop-shadow(0 18px 16px rgba(0, 0, 0, 0.35));
+  }
+
+  42% {
+    transform: translate(-50%, -18%) scale(0.74) rotate(-3deg);
+    opacity: 1;
+    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.52));
+  }
+
+  62% {
+    transform: translate(-50%, -26%) scale(0.79) rotate(2deg);
+    opacity: 1;
+    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.48));
+  }
+
+  80% {
+    transform: translate(-50%, -14%) scale(0.7) rotate(0deg);
+    opacity: 0.95;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
+  }
+
+  100% {
+    transform: translate(-50%, -10%) scale(0.56) rotate(0deg);
+    opacity: 0;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+  }
+}
+
+@keyframes mptTubePulse {
+  0% {
+    transform: scale(1, 1);
+  }
+
+  28% {
+    transform: scale(1.13, 0.86) translateY(3%);
+    filter: drop-shadow(0 0 22px rgba(90, 255, 190, 0.95));
+  }
+
+  58% {
+    transform: scale(0.94, 1.09) translateY(-3%);
+    filter: drop-shadow(0 0 18px rgba(255, 230, 100, 0.9));
+  }
+
+  80% {
+    transform: scale(1.04, 0.97) translateY(0%);
+  }
+
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes mptEjectPopup {
+  0% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--eject-x, 0px)), calc(-50% + var(--eject-y, 0px) + 18px)) scale(0.08);
+  }
+
+  26% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--eject-x, 0px) * 0.88), calc(-50% + var(--eject-y, 0px) - 52px)) scale(0.42);
+  }
+
+  66% {
+    opacity: 1;
+    transform: translate(-50%, -62%) scale(1.07);
+  }
+
+  84% {
+    opacity: 1;
+    transform: translate(-50%, -48%) scale(0.98);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes mptTubePopParticle {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.45) rotate(0deg);
+  }
+
+  52% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--px)), calc(-50% + var(--py))) scale(1.1) rotate(var(--prot));
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--px2)), calc(-50% + var(--py2))) scale(0.55) rotate(calc(var(--prot) * 1.8));
+  }
+}
+
+@keyframes mptConfettiFall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 20px), 115dvh, 0) rotate(var(--rot, 540deg));
+  }
+}
+
+@keyframes mptVanishOffBelt {
+  0% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0%) scale(1);
+    filter: drop-shadow(0 0 12px rgba(255, 224, 41, 0.9)) brightness(1.18);
+  }
+
+  35% {
+    opacity: 0.78;
+    transform: translateX(-50%) translateY(14%) scale(0.92);
+    filter: drop-shadow(0 0 18px rgba(255, 110, 40, 0.95)) brightness(1.25) blur(0.6px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(42%) scale(0.52);
+    filter: drop-shadow(0 0 22px rgba(255, 70, 40, 0.6)) brightness(0.7) blur(4px);
+  }
+}
+
+@keyframes mptTrayVanish {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(22%) scale(0.76);
+    filter: blur(3px);
+  }
+}
+
+/* Portrait Rotate Overlay */
+.mpt-rotate-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #021436;
+  color: #eaf4ff;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+@media (orientation: landscape) and (max-height: 540px) and (pointer: coarse) {
+  .mpt-rotate-overlay {
+    display: flex;
+  }
+}
+
+.mpt-rotate-card {
+  max-width: 320px;
+}
+
+.mpt-rotate-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.mpt-rotate-title {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.mpt-rotate-text {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* FX Layer */
+.mpt-fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 85;
+  overflow: hidden;
+}
+
+.mpt-confetti {
+  position: absolute;
+  top: -4%;
+  width: calc(var(--u) * 2.4);
+  height: calc(var(--u) * 4.2);
+  border-radius: 2px;
+  animation: mptConfettiFall var(--dur, 2.2s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.mpt-confetti.star {
+  width: calc(var(--u) * 3.8);
+  height: calc(var(--u) * 3.8);
+  background: transparent !important;
+  font-size: calc(var(--u) * 3.8);
+  line-height: 1;
+}
+
+/* Screens */
+.mpt-screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.mpt-screen.active {
+  display: block;
+}
+
+.mpt-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.mpt-img-btn {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.mpt-img-btn img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.mpt-img-btn:active:not(:disabled) {
+  transform: translateX(-50%) scale(0.95);
+}
+
+.mpt-pulse-btn {
+  animation: mptPulseBtn 1.9s ease-in-out infinite;
+}
+
+/* Global Close Button on Screens 1-3 */
+.mpt-top-close {
+  position: absolute;
+  top: 1.2%;
+  left: 2.0%;
+  z-index: 60;
+  width: calc(var(--u) * 8.0);
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.mpt-top-close img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mpt-top-close:active {
+  transform: scale(0.92);
+}
+
+.mpt-mute-btn {
+  position: absolute;
+  top: 1.4%;
+  right: 2.2%;
+  z-index: 65;
+  width: calc(var(--u) * 8.0);
+  height: calc(var(--u) * 8.0);
+  border-radius: 50%;
+  border: calc(var(--u) * 0.4) solid rgba(90, 210, 255, 0.8);
+  background: rgba(2, 20, 56, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  backdrop-filter: blur(4px);
+  transition: transform 0.14s ease;
+}
+
+.mpt-mute-btn:active {
+  transform: scale(0.92);
+}
+
+.mpt-mute-btn svg {
+  width: 54%;
+  height: 54%;
+  stroke: #ffffff;
+  fill: none;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Page 1: Landing */
+.mpt-loading-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 7.5%;
+  transform: translateX(-50%);
+  width: 62%;
+  text-align: center;
+}
+
+.mpt-loading-label {
+  color: #e6f4ff;
+  font-size: calc(var(--u) * 3.5);
+  font-weight: 800;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+  margin-bottom: calc(var(--u) * 1.4);
+}
+
+.mpt-loading-track {
+  width: 100%;
+  height: calc(var(--u) * 3.0);
+  background: rgba(2, 16, 48, 0.82);
+  border: calc(var(--u) * 0.45) solid #33cfff;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.mpt-loading-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #00b8ff, #ffd23f);
+  transition: width 0.2s ease;
+}
+
+.mpt-p1-next {
+  bottom: 4.5%;
+  width: 48%;
+}
+
+/* Page 2: Story & Demo */
+.mpt-p2-step {
+  position: absolute;
+  top: 2.1%;
+  right: 12.5%;
+  padding: calc(var(--u) * 1.1) calc(var(--u) * 2.8);
+  border-radius: 999px;
+  background: rgba(2, 18, 52, 0.78);
+  border: calc(var(--u) * 0.35) solid rgba(90, 210, 255, 0.65);
+  color: #e8f6ff;
+  font-size: calc(var(--u) * 3.2);
+  font-weight: 700;
+}
+
+.mpt-p2-next {
+  bottom: 1.6%;
+  width: 39%;
+}
+
+/* Page 3: Home */
+.mpt-level-node {
+  position: absolute;
+  width: 21.5%;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.mpt-level-node img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mpt-level-node.locked {
+  filter: grayscale(0.85) brightness(0.45);
+  opacity: 0.78;
+}
+
+.mpt-level-node.current {
+  transform: translate(-50%, -50%) scale(1.08);
+  filter: drop-shadow(0 0 12px rgba(56, 214, 255, 0.95));
+}
+
+.mpt-level-node.completed {
+  filter: drop-shadow(0 0 8px rgba(72, 255, 132, 0.8));
+}
+
+.mpt-p3-lvl-1 {
+  left: 11.8%;
+  top: 65.4%;
+}
+
+.mpt-p3-lvl-2 {
+  left: 32.0%;
+  top: 57.6%;
+}
+
+.mpt-p3-lvl-3 {
+  left: 52.0%;
+  top: 49.6%;
+}
+
+.mpt-p3-lvl-4 {
+  left: 69.8%;
+  top: 41.6%;
+}
+
+.mpt-p3-lvl-5 {
+  left: 86.2%;
+  top: 32.8%;
+}
+
+.mpt-p3-star {
+  position: absolute;
+  left: 87.2%;
+  top: 21.2%;
+  width: 28%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  filter: grayscale(0.85) brightness(0.45);
+  opacity: 0.75;
+}
+
+.mpt-p3-star.earned {
+  filter: drop-shadow(0 0 16px rgba(255, 215, 64, 0.95));
+  opacity: 1;
+}
+
+.mpt-p3-star img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mpt-p3-demo {
+  left: 24.5%;
+  bottom: 5.2%;
+  width: 34%;
+  transform: translateX(-50%);
+}
+
+.mpt-p3-play {
+  left: 72.5%;
+  bottom: 4.8%;
+  width: 46%;
+  transform: translateX(-50%);
+}
+
+/* Page 4: Main Game Page */
+.mpt-p4-hud {
+  position: absolute;
+  top: 1.6%;
+  left: 2.4%;
+  right: 12.2%;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mpt-p4-exit {
+  width: calc(var(--u) * 10.5);
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.mpt-p4-exit img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mpt-p4-level-wrap {
+  position: relative;
+  width: calc(var(--u) * 34);
+}
+
+.mpt-p4-level-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mpt-p4-level-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: calc(var(--u) * 4.2);
+  font-weight: 900;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.65);
+}
+
+.mpt-p4-count-wrap {
+  position: relative;
+  width: calc(var(--u) * 22);
+}
+
+.mpt-p4-count-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mpt-p4-count-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e6f6ff;
+  font-size: calc(var(--u) * 3.8);
+  font-weight: 900;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.65);
+}
+
+/* Perspective Conveyor Belt Canvas (540x960 scaled cleanly to 9:16 stage) */
+.mpt-belt-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+#screen-4 {
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+
+/* 4 Sorting Trays (Left: Broken & Unlabelled, Right: Contaminated & Good To Use — aligned to belt perspective) */
+.mpt-tube {
+  position: absolute;
+  z-index: 12;
+  transform-origin: center center;
+  transition: transform 0.14s ease, filter 0.14s ease;
+  pointer-events: none;
+}
+
+.mpt-tube.broken {
+  left: -2.5%;
+  top: 26.0%;
+  width: 43.4%;
+  z-index: 12;
+  transform-origin: left center;
+}
+
+.mpt-tube.contaminated {
+  right: -2.5%;
+  top: 26.0%;
+  width: 44.4%;
+  z-index: 12;
+  transform-origin: right center;
+}
+
+.mpt-tube.unlabelled {
+  left: -3.5%;
+  top: 52.2%;
+  width: 33.4%;
+  z-index: 13;
+  transform-origin: left center;
+}
+
+.mpt-tube.labelled {
+  right: -3.5%;
+  top: 53.6%;
+  width: 32.8%;
+  z-index: 13;
+  transform-origin: right center;
+}
+
+.mpt-tube.hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.92)) brightness(1.1);
+}
+
+.mpt-tube.accepting {
+  animation: mptTubePulse 0.52s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+.mpt-tube-back {
+  display: block;
+  width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.mpt-tube-slot {
+  position: absolute;
+  top: 12%;
+  bottom: 14%;
+  left: 10%;
+  right: 10%;
+  z-index: 2;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.mpt-dropped-glass {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  width: 56%;
+  max-height: 92%;
+  height: auto;
+  object-fit: contain;
+  animation: mptDropIntoTube 0.56s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+}
+
+.mpt-tube-burst-particle {
+  position: absolute;
+  width: calc(var(--u) * 2.2);
+  height: calc(var(--u) * 3.6);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 70;
+  animation: mptTubePopParticle 0.88s cubic-bezier(0.14, 0.88, 0.3, 1) forwards;
+}
+
+.mpt-tube-burst-particle.spark {
+  width: calc(var(--u) * 3.0);
+  height: calc(var(--u) * 3.0);
+  background: transparent !important;
+  font-size: calc(var(--u) * 3.0);
+  line-height: 1;
+}
+
+/* Moving Platform & Glassware */
+.mpt-platform-wrap {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(var(--belt-scale, 0.45));
+  width: 31%;
+  z-index: 18;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+
+/* Generous invisible touch hit-pad for easy grabbing on mobile/iPhone even near top of belt */
+.mpt-platform-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -140% -42% -38% -42%;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.mpt-platform-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.mpt-glass-item {
+  position: absolute;
+  left: 50%;
+  bottom: 32%;
+  transform: translateX(-50%);
+  width: 132%;
+  height: auto;
+  max-height: calc(var(--u) * 60);
+  object-fit: contain;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 0 10px rgba(180, 235, 255, 0.52)) contrast(1.12) brightness(1.06);
+  transition: transform 0.12s ease;
+}
+
+.mpt-platform-wrap.locked-out,
+.mpt-platform-wrap.locked-out::before,
+.mpt-platform-wrap.locked-out .mpt-glass-item {
+  pointer-events: none !important;
+  cursor: default !important;
+}
+
+.mpt-platform-wrap.vanishing .mpt-glass-item {
+  animation: mptVanishOffBelt 0.52s cubic-bezier(0.4, 0, 0.85, 0.6) forwards;
+}
+
+.mpt-platform-wrap.vanishing .mpt-platform-img {
+  animation: mptTrayVanish 0.52s ease-in forwards;
+}
+
+.mpt-glass-item.dragging-ghost {
+  position: fixed;
+  z-index: 900;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.58);
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
+}
+
+/* Page 5: Brief Auto-Closing Correct Pop-up (ejected upward from inside container) */
+.mpt-correct-popup {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, -50%);
+  width: 66%;
+  z-index: 45;
+  pointer-events: none;
+  animation: mptEjectPopup 0.68s cubic-bezier(0.18, 0.92, 0.28, 1) forwards;
+}
+
+.mpt-correct-popup img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Pages 6 & 7: Mission Failed / Missed Pop-up */
+.mpt-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: rgba(2, 12, 34, 0.58);
+  backdrop-filter: blur(2px);
+}
+
+.mpt-fail-panel {
+  position: absolute;
+  left: 50%;
+  top: 41%;
+  transform: translate(-50%, -50%);
+  width: 92%;
+  animation: mptShake 0.44s ease-out;
+}
+
+.mpt-fail-panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mpt-fail-reason {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 52%;
+  height: 26%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #ffffff;
+  font-size: calc(var(--u) * 3.8);
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.mpt-try-again-btn {
+  top: 76%;
+  width: 56%;
+}
+
+/* Page 6: Wrong Tube — show enlarged glassware close-up so player can clearly spot the defect/label */
+#modal-wrong .mpt-fail-panel {
+  top: 22%;
+}
+
+.mpt-fail-inspect {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  transform: translate(-50%, -50%);
+  width: 68%;
+  height: 39%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--u) * 3.2);
+  border-radius: calc(var(--u) * 4.5);
+  background: radial-gradient(circle at 50% 48%, rgba(210, 240, 255, 0.28) 0%, rgba(16, 48, 108, 0.82) 72%, rgba(6, 22, 58, 0.92) 100%);
+  border: calc(var(--u) * 0.5) solid rgba(130, 215, 255, 0.55);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), inset 0 0 28px rgba(120, 215, 255, 0.22);
+  animation: mptPopIn 0.36s cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
+}
+
+.mpt-fail-glass {
+  display: block;
+  max-width: 94%;
+  max-height: 94%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55)) contrast(1.15) brightness(1.06);
+}
+
+#modal-wrong .mpt-try-again-btn {
+  top: 81.5%;
+}
+
+/* Page 8: Level Cleared */
+.mpt-p8-level-wrap {
+  position: absolute;
+  left: 50%;
+  top: 9.2%;
+  transform: translateX(-50%);
+  width: 68%;
+}
+
+.mpt-p8-level-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mpt-p8-level-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: calc(var(--u) * 7.2);
+  font-weight: 900;
+}
+
+.mpt-p8-continue {
+  bottom: 13.5%;
+  width: 60%;
+}
+
+@keyframes mptSpinRays {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes mptStarFloat {
+
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    filter: drop-shadow(0 0 18px rgba(255, 215, 64, 0.92));
+  }
+
+  50% {
+    transform: translate(-50%, -54%) scale(1.06);
+    filter: drop-shadow(0 0 28px rgba(255, 235, 110, 1));
+  }
+}
+
+/* Page 9: Star Earned */
+.mpt-p9-rays {
+  position: absolute;
+  left: 50%;
+  top: 47.2%;
+  width: calc(var(--u) * 62);
+  height: calc(var(--u) * 62);
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg,
+      rgba(255, 224, 96, 0.42) 0deg 12deg,
+      rgba(255, 224, 96, 0) 12deg 30deg);
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 45%, transparent 72%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 45%, transparent 72%);
+  pointer-events: none;
+  z-index: 2;
+  animation: mptSpinRays 12s linear infinite;
+}
+
+.mpt-p9-star {
+  position: absolute;
+  left: 50%;
+  top: 47.4%;
+  transform: translate(-50%, -50%);
+  width: 24%;
+  z-index: 4;
+  animation: mptStarFloat 2.4s ease-in-out infinite;
+}
+
+.mpt-p9-star img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mpt-p9-banner {
+  position: absolute;
+  left: 50%;
+  top: 56.8%;
+  transform: translate(-50%, -50%);
+  width: 72%;
+  z-index: 5;
+}
+
+.mpt-p9-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mpt-p9-play {
+  bottom: 10.8%;
+  width: 44%;
+}
+
+.mpt-p9-home {
+  bottom: 2.5%;
+  width: 34%;
+}
