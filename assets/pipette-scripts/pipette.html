@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#063442">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="../../manifest.webmanifest?v=2">
+  <title>Pipette — Guard The Royal Pipette</title>
+  <link rel="stylesheet" href="pipette.css?v=8">
+</head>
+<body>
+  <main class="app-viewport" id="app-viewport">
+    <div class="stage" id="game-stage" role="application" aria-label="Pipette Game">
+
+      <!-- GLOBAL CLOSE BUTTON -->
+      <button type="button" class="royal-icon-btn global-close-btn" id="btn-global-close" aria-label="Close and return to Games" title="Close">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7a1 1 0 1 0-1.41 1.42L10.59 12 5.7 16.89a1 1 0 1 0 1.41 1.41L12 13.41l4.89 4.89a1 1 0 0 0 1.41-1.41L13.41 12l4.89-4.89a1 1 0 0 0 0-1.4Z"/>
+        </svg>
+      </button>
+
+      <!-- GLOBAL TOP-RIGHT CONTROLS (Audio + Fullscreen) -->
+      <div class="global-top-right">
+        <button type="button" class="royal-icon-btn" id="btn-audio-toggle" aria-label="Toggle Sound" aria-pressed="false" title="Sound">
+          <svg class="icon-svg icon-sound-on" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+          </svg>
+          <svg class="icon-svg icon-sound-off" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+          </svg>
+        </button>
+        <button type="button" class="royal-icon-btn" id="btn-fullscreen" aria-label="Toggle Fullscreen" aria-pressed="false" title="Fullscreen">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- PRELOADER SCREEN -->
+      <section class="screen screen-loader is-active" id="screen-loader" aria-live="polite">
+        <div class="loader-card">
+          <div class="loader-crest" aria-hidden="true">
+            <img src="../pipette-assets/page-3/1-gold-kada.webp" alt="">
+          </div>
+          <h1 class="loader-title">PIPETTE</h1>
+          <p class="loader-sub">Entering the Royal River&hellip;</p>
+          <div class="loader-bar-track">
+            <div class="loader-bar-fill" id="loader-bar-fill"></div>
+          </div>
+          <span class="loader-pct" id="loader-pct">0%</span>
+        </div>
+      </section>
+
+      <!-- PAGE 1: TITLE SCREEN -->
+      <section class="screen screen-title" id="screen-title" aria-label="Pipette Title Screen">
+        <img class="screen-bg-img" src="../pipette-assets/page-1/page-1-bg.webp?v=2" alt="Pipette Title Screen">
+        <button type="button" class="img-action-btn title-next-btn" id="btn-title-next" aria-label="Continue to How to Play">
+          <img src="../pipette-assets/next-button.webp" alt="Next">
+        </button>
+      </section>
+
+      <!-- PAGE 2: 4-SLIDE DEMO CAROUSEL -->
+      <section class="screen screen-demo" id="screen-demo" aria-label="How to Play Demo">
+        <img class="screen-bg-img demo-slide-img" id="demo-slide-img" src="../pipette-assets/page-2/page-2-1.webp" alt="How to Play Slide 1">
+
+        <div class="demo-footer">
+          <div class="demo-dots" id="demo-dots" aria-hidden="true">
+            <span class="demo-dot is-active"></span>
+            <span class="demo-dot"></span>
+            <span class="demo-dot"></span>
+            <span class="demo-dot"></span>
+          </div>
+          <div class="demo-controls">
+            <button type="button" class="img-action-btn demo-next-btn" id="btn-demo-next" aria-label="Next slide">
+              <img src="../pipette-assets/next-button.webp" alt="Next">
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: RIVER GAMEPLAY SCREEN -->
+      <section class="screen screen-game" id="screen-game" aria-label="Pipette River Gameplay">
+        <canvas class="river-canvas" id="river-canvas" aria-label="River gameplay area"></canvas>
+
+        <!-- TOP HUD: Question Counter Panel (? 0/5) -->
+        <div class="hud-top" aria-live="polite">
+          <div class="question-panel-hud">
+            <img class="question-panel-bg" src="../pipette-assets/page-3/question-number-panel.webp" alt="">
+            <span class="question-panel-count" id="hud-question-count">0/5</span>
+          </div>
+        </div>
+
+        <!-- Subtle first-run swipe hint -->
+        <div class="swipe-hint" id="swipe-hint" aria-hidden="true">
+          <span>&#8592; Swipe or Drag to Steer &#8594;</span>
+        </div>
+
+        <!-- OVERLAY BACKDROP (Pages 4–10) -->
+        <div class="modal-backdrop" id="modal-backdrop" hidden>
+
+          <!-- PAGE 4: FIRST-TIME PLAYER SECOND CHANCE -->
+          <div class="popup-card popup-image-only" id="popup-page-4" hidden role="dialog" aria-label="Second Chance">
+            <img class="popup-art" src="../pipette-assets/page-4/page-4-pop-up.webp" alt="You are a first time player, you get a second chance.">
+            <span class="tap-continue-hint">Tap anywhere to continue</span>
+          </div>
+
+          <!-- PAGE 5: ROYAL TRIAL QUESTION -->
+          <div class="popup-card popup-question" id="popup-page-5" hidden role="dialog" aria-modal="true" aria-labelledby="question-heading">
+            <div class="question-scroll-wrap">
+              <img class="question-scroll-bg" src="../pipette-assets/page-5/question-panel-pop-up.webp?v=2" alt="">
+              <div class="question-scroll-content">
+                <p class="question-counter-label" id="question-heading">Question 1/5</p>
+                <p class="question-body-text" id="question-body-text"></p>
+                <div class="question-btn-row">
+                  <button type="button" class="img-action-btn choice-btn" id="btn-answer-right" aria-label="Right">
+                    <img src="../pipette-assets/page-5/right-button.webp" alt="Right">
+                  </button>
+                  <button type="button" class="img-action-btn choice-btn" id="btn-answer-wrong" aria-label="Wrong">
+                    <img src="../pipette-assets/page-5/wrong-button.webp" alt="Wrong">
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PAGE 6: CORRECT ANSWER -->
+          <div class="popup-card popup-image-only" id="popup-page-6" hidden role="dialog" aria-label="Correct Answer">
+            <img class="popup-art" src="../pipette-assets/page-6/page-6-pop-up.webp" alt="Correct Answer! Well done! You won a royal kada.">
+            <span class="tap-continue-hint">Tap anywhere to continue</span>
+          </div>
+
+          <!-- PAGE 7: WRONG ANSWER -->
+          <div class="popup-card popup-image-only" id="popup-page-7" hidden role="dialog" aria-label="Wrong Answer">
+            <img class="popup-art" src="../pipette-assets/page-7/page-7-pop-up.webp" alt="Wrong Answer. -1 Royal Kada.">
+            <span class="tap-continue-hint">Tap anywhere to continue</span>
+          </div>
+
+          <!-- PAGE 8: OBSTACLE HIT -->
+          <div class="popup-card popup-image-only" id="popup-page-8" hidden role="dialog" aria-label="Obstacle Hit">
+            <img class="popup-art" src="../pipette-assets/page-8/page-8-pop-up.webp" alt="Obstacle Hit. -1 Royal Kada.">
+            <span class="tap-continue-hint">Tap anywhere to continue</span>
+          </div>
+
+          <!-- PAGE 9: GAME OVER -->
+          <div class="popup-card popup-end" id="popup-page-9" hidden role="dialog" aria-modal="true" aria-label="Game Over">
+            <img class="popup-art" src="../pipette-assets/page-9/page-9-pop-up.webp" alt="Game Over. Restarting the game.">
+            <button type="button" class="img-action-btn play-again-btn" id="btn-gameover-replay" aria-label="Play Again">
+              <img src="../pipette-assets/play-again-button.webp" alt="Play Again">
+            </button>
+          </div>
+
+          <!-- PAGE 10: CONGRATULATIONS / STAR WON -->
+          <div class="popup-card popup-end" id="popup-page-10" hidden role="dialog" aria-modal="true" aria-label="Congratulations">
+            <img class="popup-art" src="../pipette-assets/page-10/page-10-pop-up.webp" alt="Congratulations! You've won a star.">
+            <button type="button" class="img-action-btn play-again-btn" id="btn-win-replay" aria-label="Play Again">
+              <img src="../pipette-assets/play-again-button.webp" alt="Play Again">
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="pipette-core.js?v=57"></script>
+  <script src="pipette.js?v=57"></script>
+</body>
+</html>

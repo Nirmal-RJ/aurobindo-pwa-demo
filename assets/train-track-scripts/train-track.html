@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#183629">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="../../manifest.webmanifest?v=2">
+  <title>Train Track Switch — Gameplay Prototype</title>
+  <link rel="stylesheet" href="train-track.css?v=4">
+</head>
+<body>
+  <main class="app-viewport" id="app-viewport">
+    <div class="stage" id="game-stage" role="application" aria-label="Train Track Switch Prototype">
+
+      <!-- TOP-DOWN RAILWAY CANVAS -->
+      <canvas class="track-canvas" id="track-canvas" aria-label="Procedural branching railway track"></canvas>
+
+      <!-- SUBTLE TOUCH EDGE FLASH FEEDBACK (TOUCH MODE) -->
+      <div class="touch-flash touch-flash-left" id="touch-flash-left" aria-hidden="true"></div>
+      <div class="touch-flash touch-flash-right" id="touch-flash-right" aria-hidden="true"></div>
+
+      <!-- TOP HUD -->
+      <header class="hud-bar">
+        <button type="button" class="hud-icon-btn" id="btn-close" aria-label="Back to RC Games" title="Close">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7a1 1 0 1 0-1.41 1.42L10.59 12 5.7 16.89a1 1 0 1 0 1.41 1.41L12 13.41l4.89 4.89a1 1 0 0 0 1.41-1.41L13.41 12l4.89-4.89a1 1 0 0 0 0-1.4Z"/>
+          </svg>
+        </button>
+
+        <div class="hud-stats">
+          <div class="hud-pill">
+            <span class="hud-label">JUNCTIONS</span>
+            <strong class="hud-value" id="hud-junctions">0</strong>
+          </div>
+          <div class="hud-pill">
+            <span class="hud-label" id="hud-biome">MEADOW</span>
+            <strong class="hud-value" id="hud-speed">1.00x</strong>
+          </div>
+          <button type="button" class="hud-pill hud-mode-btn" id="btn-mode-toggle" title="Switch Control Mode">
+            <span class="hud-label">CTRL</span>
+            <strong class="hud-value" id="hud-mode">SWIPE</strong>
+          </button>
+        </div>
+
+        <button type="button" class="hud-icon-btn" id="btn-fullscreen" aria-label="Toggle Fullscreen" title="Fullscreen">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+          </svg>
+        </button>
+      </header>
+
+      <!-- SUBTLE CONTROL HINT -->
+      <div class="swipe-toast" id="swipe-toast" aria-live="polite">
+        Swipe &#8592; Left &middot; &#8593; Straight &middot; Right &#8594;
+      </div>
+
+      <!-- START CONTROL MODE SELECTOR -->
+      <div class="mode-overlay" id="mode-overlay" role="dialog" aria-modal="true" aria-labelledby="mode-title">
+        <div class="mode-card">
+          <div class="mode-kicker">TRAIN TRACK</div>
+          <h2 class="mode-title" id="mode-title">Choose Controls</h2>
+          <p class="mode-subtitle">Steer upcoming 3-way junctions before the train arrives. No input goes straight.</p>
+          <div class="mode-choices">
+            <button type="button" class="mode-choice-btn" id="btn-pick-swipe">
+              <span class="mode-choice-icon" aria-hidden="true">&#8596;</span>
+              <span class="mode-choice-copy">
+                <strong>Swipe</strong>
+                <small>Swipe left, right, or up anywhere</small>
+              </span>
+            </button>
+            <button type="button" class="mode-choice-btn" id="btn-pick-touch">
+              <span class="mode-choice-icon" aria-hidden="true">&#9757;</span>
+              <span class="mode-choice-copy">
+                <strong>Touch</strong>
+                <small>Tap left or right half (tap again for straight)</small>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VERTICAL JOYSTICK-STYLE TRAIN THROTTLE LEVER (0.75x to 3.0x, default 1.0x) -->
+      <aside class="lever-console" id="throttle-dock" aria-label="Train Speed Lever">
+        <div class="lever-readout" id="throttle-readout">1.00x</div>
+        <div class="lever-body" id="lever-body" role="slider" tabindex="0" aria-label="Train throttle lever" aria-valuemin="0.75" aria-valuemax="3" aria-valuenow="1">
+          <div class="lever-scale" aria-hidden="true">
+            <span>3x</span>
+            <span>2x</span>
+            <span>1x</span>
+            <span>.75</span>
+          </div>
+          <div class="lever-slot">
+            <div class="lever-slot-fill" id="throttle-fill"></div>
+            <div class="lever-shaft" id="lever-shaft"></div>
+            <div class="lever-knob" id="lever-knob">
+              <span class="lever-knob-grip"></span>
+            </div>
+          </div>
+        </div>
+        <div class="lever-caption">SPEED</div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script src="train-track-core.js?v=6"></script>
+  <script src="train-track.js?v=6"></script>
+</body>
+</html>

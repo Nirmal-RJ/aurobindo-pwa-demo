@@ -10,6 +10,9 @@
       {"source": "/assets/mission-perfect-tray-*/**", "headers": [{"key": "Cache-Control", "value": "no-cache, no-store, must-revalidate"}]},
       {"source": "/assets/wanted-*/**", "headers": [{"key": "Cache-Control", "value": "no-cache, no-store, must-revalidate"}]},
       {"source": "/assets/7-steps-*/**", "headers": [{"key": "Cache-Control", "value": "no-cache, no-store, must-revalidate"}]},
+      {"source": "/assets/pipette-*/**", "headers": [{"key": "Cache-Control", "value": "no-cache, no-store, must-revalidate"}]},
+      {"source": "/assets/train-track-*/**", "headers": [{"key": "Cache-Control", "value": "no-cache, no-store, must-revalidate"}]},
+      {"source": "/assets/start-up-express-*/**", "headers": [{"key": "Cache-Control", "value": "no-cache, no-store, must-revalidate"}]},
       {"source": "/review-api/**", "headers": [{"key": "Cache-Control", "value": "private, no-store"}]}
     ],
     "rewrites": [

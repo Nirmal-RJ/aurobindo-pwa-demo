@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#04192e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="../../manifest.webmanifest?v=2">
+  <title>Start-Up Express</title>
+  <link rel="stylesheet" href="start-up-express.css?v=13">
+</head>
+<body>
+  <main class="app-viewport" id="app-viewport">
+    <div class="stage" id="game-stage" role="application" aria-label="Start-Up Express">
+
+      <!-- GLOBAL FLOATING ICON BAR (Close / Fullscreen) -->
+      <div class="global-chrome" id="global-chrome">
+        <button type="button" class="chrome-btn" id="btn-close" aria-label="Back to RC Games" title="Close">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7a1 1 0 1 0-1.41 1.42L10.59 12 5.7 16.89a1 1 0 1 0 1.41 1.41L12 13.41l4.89 4.89a1 1 0 0 0 1.41-1.41L13.41 12l4.89-4.89a1 1 0 0 0 0-1.4Z"/>
+          </svg>
+        </button>
+
+        <div class="chrome-right">
+          <button type="button" class="chrome-btn" id="btn-fullscreen" aria-label="Toggle Fullscreen" title="Fullscreen">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== PAGE 1: SPLASH ==================== -->
+      <section class="screen screen-splash is-active" id="screen-splash" aria-label="Start-Up Express Splash">
+        <img class="screen-bg" src="../start-up-express-assets/page-1/page-1-bg.webp" alt="">
+        <div class="splash-loader" id="splash-loader" aria-live="polite">
+          <div class="splash-loader-label">LOADING <span id="splash-loader-pct">0%</span></div>
+          <div class="splash-loader-track"><div class="splash-loader-fill" id="splash-loader-fill"></div></div>
+        </div>
+        <button type="button" class="img-btn splash-next-btn" id="btn-splash-next" aria-label="Next" hidden>
+          <img src="../start-up-express-assets/next-button.webp" alt="NEXT">
+        </button>
+      </section>
+
+      <!-- ==================== PAGE 2: 4-STEP DEMO ==================== -->
+      <section class="screen screen-demo" id="screen-demo" aria-label="How to Play Demo">
+        <img class="screen-bg" id="demo-bg-img" src="../start-up-express-assets/page-2/page-2-1-bg.webp?v=2" alt="">
+        <div class="demo-badge-wrap">
+          <img src="../start-up-express-assets/page-2/demo-panel.webp" alt="">
+          <span class="demo-badge-text" id="demo-badge-text">1/4</span>
+        </div>
+        <button type="button" class="img-btn demo-next-btn" id="btn-demo-next" aria-label="Next">
+          <img src="../start-up-express-assets/next-button.webp" alt="NEXT">
+        </button>
+      </section>
+
+      <!-- ==================== PAGE 3: SPEED SELECT ==================== -->
+      <section class="screen screen-speed" id="screen-speed" aria-label="Select Train Speed">
+        <img class="screen-bg" src="../start-up-express-assets/page-3/page-3-1-bg.webp" alt="">
+
+        <!-- Interactive SLOW / MEDIUM / FAST Selector -->
+        <div class="speed-selector" role="radiogroup" aria-label="Train speed">
+          <button type="button" class="speed-option is-selected" data-speed="slow" role="radio" aria-checked="true">SLOW</button>
+          <span class="speed-divider" aria-hidden="true"></span>
+          <button type="button" class="speed-option" data-speed="medium" role="radio" aria-checked="false">MEDIUM</button>
+          <span class="speed-divider" aria-hidden="true"></span>
+          <button type="button" class="speed-option" data-speed="fast" role="radio" aria-checked="false">FAST</button>
+        </div>
+
+        <button type="button" class="img-btn speed-play-btn" id="btn-speed-play" aria-label="Play">
+          <img src="../start-up-express-assets/page-3/play-button.webp" alt="PLAY">
+        </button>
+        <button type="button" class="img-btn speed-demo-btn" id="btn-speed-demo" aria-label="Demo">
+          <img src="../start-up-express-assets/page-3/demo-button.webp" alt="DEMO">
+        </button>
+      </section>
+
+      <!-- ==================== PAGE 4: GAMEPLAY ==================== -->
+      <section class="screen screen-play" id="screen-play" aria-label="Start-Up Express Gameplay">
+        <canvas class="track-canvas" id="track-canvas"></canvas>
+
+        <!-- Touch Mode Edge Flash Feedback -->
+        <div class="touch-flash touch-flash-left" id="touch-flash-left" aria-hidden="true"></div>
+        <div class="touch-flash touch-flash-right" id="touch-flash-right" aria-hidden="true"></div>
+
+        <!-- Compact Reference Strip of Caught Compartments -->
+        <div class="collected-tray" id="collected-tray" aria-label="Collected compartments reference"></div>
+
+        <!-- Control hint toast -->
+        <div class="hint-toast" id="hint-toast" aria-live="polite"></div>
+
+        <!-- Pre-Start Ready Overlay (START button) -->
+        <div class="start-overlay" id="start-overlay">
+          <button type="button" class="img-btn start-go-btn" id="btn-start-go" aria-label="Start">
+            <img src="../start-up-express-assets/page-4/start-button.webp" alt="START">
+          </button>
+        </div>
+
+        <!-- PAGE 5-1: NEW PROCEDURE COLLECTED BANNER (Non-blocking) -->
+        <div class="popup-correct" id="popup-correct" aria-live="polite">
+          <img src="../start-up-express-assets/page-5/page-5-1-correct-answer-pop-up.webp" alt="New Procedure Collected!">
+          <span class="popup-correct-count" id="popup-correct-count">1/9</span>
+        </div>
+
+        <!-- PAGE 5-2: ALREADY COLLECTED POPUP (Brief pause / tap to continue) -->
+        <div class="popup-dup-backdrop" id="popup-dup-backdrop" aria-live="assertive">
+          <div class="popup-dup-box">
+            <img src="../start-up-express-assets/page-5/page-5-2-already-collected-pop-up.webp" alt="Already Collected!">
+            <div class="popup-dup-proc" id="popup-dup-proc">SEAL WASH WAS<br>ALREADY COLLECTED.</div>
+            <div class="popup-dup-diff" id="popup-dup-diff">3/9 &rarr; 0/9</div>
+            <div class="popup-dup-tap-hint">TAP ANYWHERE TO CONTINUE</div>
+          </div>
+        </div>
+
+        <!-- PAGE 5-3: GAME OVER POPUP (15 consecutive straight skips) -->
+        <div class="popup-gameover-backdrop" id="popup-gameover-backdrop" aria-live="assertive">
+          <div class="popup-gameover-wrap">
+            <img class="popup-gameover-card" src="../start-up-express-assets/page-5/page-5-3-game-over-pop-up.webp" alt="Game Over — You didn't collect any compartments.">
+            <div class="popup-gameover-actions">
+              <button type="button" class="img-btn gameover-home-btn" id="btn-gameover-home" aria-label="Home">
+                <img src="../start-up-express-assets/page-6/home-button.webp" alt="HOME">
+              </button>
+              <button type="button" class="img-btn gameover-retry-btn" id="btn-gameover-retry" aria-label="Try Again">
+                <img src="../start-up-express-assets/page-5/try-again-button.webp" alt="TRY AGAIN">
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 6: COMPLETION (6-1 to 6-5) ==================== -->
+      <section class="screen screen-complete" id="screen-complete" aria-label="Run Complete">
+        <img class="screen-bg" id="complete-bg-img" src="../start-up-express-assets/page-6/page-6-1-bg-competion-of-slow.webp" alt="">
+
+        <!-- Star Reward Emblem + Animated Stars (shown for 6-2, 6-3, 6-4) -->
+        <div class="complete-star-stage" id="complete-star-stage" hidden>
+          <div class="complete-star-glow" aria-hidden="true"></div>
+          <div class="complete-stars-row" id="complete-stars-row" aria-hidden="true"></div>
+          <img class="complete-star-emblem" id="complete-star-emblem" src="../start-up-express-assets/page-6/page-6-2-star-earned-1.webp" alt="">
+        </div>
+
+        <!-- Dynamic TODAY X/10 Overlay (shown inside empty frame on 6-2 and 6-3) -->
+        <div class="complete-today-box" id="complete-today-box" hidden>
+          <span class="complete-today-label">TODAY</span>
+          <strong class="complete-today-val" id="complete-today-val"><span class="cyan">1</span>/10</strong>
+        </div>
+
+        <!-- Action Buttons (stacked on 6-1..6-4, side-by-side on 6-5) -->
+        <div class="complete-actions" id="complete-actions">
+          <button type="button" class="img-btn complete-primary-btn" id="btn-complete-primary" aria-label="Play Next">
+            <img id="complete-primary-img" src="../start-up-express-assets/page-6/play-next-button.webp" alt="PLAY NEXT">
+          </button>
+          <button type="button" class="img-btn complete-home-btn" id="btn-complete-home" aria-label="Home">
+            <img src="../start-up-express-assets/page-6/home-button.webp" alt="HOME">
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="start-up-express-core.js?v=13"></script>
+  <script src="start-up-express.js?v=48"></script>
+</body>
+</html>

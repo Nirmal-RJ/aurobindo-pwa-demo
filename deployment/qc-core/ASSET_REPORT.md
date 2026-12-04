@@ -2,9 +2,9 @@
 
 Generated locally; no upload or deployment.
 
-- Files: 1027
-- Total uncompressed file bytes: 309816789 (295.46 MiB). This is the full deployment, not one user's download.
-- Root service-worker precache: 190 unique paths, 32.88 MiB uncompressed. Games may separately preload additional packages after launch; repeat visits depend on cache state/version changes.
+- Files: 1481
+- Total uncompressed file bytes: 355316055 (338.86 MiB). This is the full deployment, not one user's download.
+- Root service-worker precache: 190 unique paths, 32.90 MiB uncompressed. Games may separately preload additional packages after launch; repeat visits depend on cache state/version changes.
 - All staged files were SHA-256 compared against source. No game or UI source was rewritten.
 - Media fallback files are retained so existing offline/fallback behavior is preserved. YouTube-first playback does not itself download those fallback videos.
 
@@ -21,28 +21,41 @@ Generated locally; no upload or deployment.
 | assets/sample-preparation-game-assets | 19.37 MiB |
 | assets/match-it-blast-it-assets | 15.52 MiB |
 | assets/ab-express-assets | 12.56 MiB |
+| assets/pipette-assets | 10.64 MiB |
+| assets/7-steps-assets | 9.15 MiB |
 | assets/good-bad-ugly-assets | 8.03 MiB |
 | assets/wave-rider-assets | 7.28 MiB |
 | assets | 6.31 MiB |
 | audio | 6.08 MiB |
+| assets/mission-perfect-tray-assets | 5.53 MiB |
+| assets/wanted-assets | 5.45 MiB |
+| assets/start-up-express-assets | 4.70 MiB |
+| assets/hazard-spotter-game-assets | 4.19 MiB |
+| assets/back-to-school-assets | 3.89 MiB |
 | assets/tile-match-game-assets | 2.99 MiB |
 | assets/lane-rush-game-assets | 2.59 MiB |
 | assets/snake-game-assets | 2.17 MiB |
 | assets/working-standard-game-assets | 1.92 MiB |
-| app shell | 1.26 MiB |
-| assets/hazard-spotter-game-assets | 0.91 MiB |
+| app shell | 1.27 MiB |
 | assets/audit-game-assets | 0.82 MiB |
 | assets/positive-stickers | 0.80 MiB |
 | assets/negative-stickers | 0.46 MiB |
 | assets/my-carz-game-scripts | 0.19 MiB |
 | assets/rocket-game-scripts | 0.16 MiB |
+| review | 0.16 MiB |
 | assets/see-saw-scripts | 0.15 MiB |
-| review | 0.14 MiB |
+| assets/start-up-express-scripts | 0.15 MiB |
+| assets/7-steps-scripts | 0.14 MiB |
 | assets/checklist-game-assets | 0.13 MiB |
+| assets/pipette-scripts | 0.13 MiB |
 | assets/solvent-master-game-scripts | 0.10 MiB |
+| assets/wanted-scripts | 0.10 MiB |
 | assets/ab-express-scripts | 0.10 MiB |
 | assets/wave-rider-scripts | 0.10 MiB |
+| assets/train-track-scripts | 0.08 MiB |
+| assets/mission-perfect-tray-scripts | 0.07 MiB |
 | assets/match-it-blast-it-scripts | 0.07 MiB |
+| assets/back-to-school-scripts | 0.06 MiB |
 | icons | 0.01 MiB |
 
 ## Largest files
